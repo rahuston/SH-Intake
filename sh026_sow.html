@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sullivan Hart — Source of Wealth and Funds</title>
+<style>
+  :root{
+    --gold:#B8962E; --gold-soft:#D8C27E; --dark:#1A1A2E; --dark-2:#2A2A45;
+    --body:#2C2C2C; --sub:#888888; --lblbg:#F9F4E8; --roweven:#F5F5F5;
+    --border:#CCCCCC; --border-soft:#E4E4E4; --page:#FBFAF6; --card:#FFFFFF;
+    --ok:#2E7D4F; --err:#B23A3A; --err-bg:#FBEDED;
+    --font:Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --shadow:0 1px 2px rgba(26,26,46,.06), 0 8px 24px rgba(26,26,46,.06);
+    --shadow-sm:0 1px 2px rgba(26,26,46,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:var(--font); color:var(--body); background:var(--page);
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px 80px;}
+
+  .masthead{background:var(--dark); border-bottom:3px solid var(--gold); color:#fff; padding:30px 0 26px;}
+  .masthead .inner{max-width:920px; margin:0 auto; padding:0 20px;}
+  .firm{font-size:20px; font-weight:bold; letter-spacing:.16em;}
+  .firm .amp{color:var(--gold-soft); font-weight:bold;}
+  .masthead .rule{height:2px; width:54px; background:var(--gold); margin:12px 0 14px; border-radius:2px;}
+  .masthead h1{font-size:23px; margin:0; font-weight:bold; letter-spacing:.01em;}
+  .masthead .sub{color:#B9B9C8; font-size:12px; letter-spacing:.18em; margin-top:8px; text-transform:uppercase;}
+
+  .intro{background:var(--lblbg); border:1px solid #ECE0C2; border-left:4px solid var(--gold);
+    border-radius:6px; padding:20px 22px; margin:26px 0 8px; box-shadow:var(--shadow-sm);}
+  .intro h2{margin:0 0 6px; font-size:16px; color:var(--dark); letter-spacing:.01em;}
+  .intro p{margin:6px 0; font-size:14px; color:#5b5645;}
+  .intro .acct{margin:12px 0 2px; padding:10px 14px; background:#fff; border:1px solid #ECE0C2; border-radius:6px;
+    font-size:13.5px; color:var(--dark);}
+  .intro .acct strong{color:var(--dark);}
+  .steps{margin:14px 0 4px; padding:0; list-style:none; counter-reset:s;}
+  .steps li{position:relative; padding:6px 0 6px 38px; font-size:14px; color:#4a4636; counter-increment:s;}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:5px;
+    width:24px; height:24px; border-radius:50%; background:var(--dark); color:#fff;
+    font-size:12px; font-weight:bold; display:flex; align-items:center; justify-content:center;}
+  .intro .note{font-size:12.5px; color:var(--sub); margin-top:12px; font-style:italic;}
+  .saver{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:#F4F6F3; border:1px solid #DCE5DC; border-left:4px solid var(--ok); border-radius:6px;
+    padding:11px 16px; margin:18px 0 0; font-size:13px; color:#4a5a4a;}
+  .saver-btn{background:none; border:1px solid var(--border); border-radius:5px; color:#6b6b6b;
+    font-size:12.5px; padding:6px 12px; cursor:pointer; font-family:var(--font); white-space:nowrap;}
+  .saver-btn:hover{border-color:var(--err); color:var(--err);}
+
+  .card{background:var(--card); border:1px solid var(--border-soft); border-radius:8px;
+    padding:24px 26px 26px; margin:22px 0; box-shadow:var(--shadow);
+    opacity:0; transform:translateY(8px); animation:rise .5s ease forwards;}
+  @keyframes rise{to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none; opacity:1; transform:none}}
+  .card-head{display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--gold);
+    padding-bottom:10px; margin-bottom:18px;}
+  .badge{flex:0 0 auto; min-width:26px; height:26px; padding:0 6px; border-radius:5px;
+    background:var(--dark); color:#fff; font-size:13px; font-weight:bold;
+    display:flex; align-items:center; justify-content:center;}
+  .card-head h2{margin:0; font-size:18px; color:var(--dark); font-weight:bold; letter-spacing:.01em;}
+  .card-head .opt{color:var(--sub); font-size:12px; font-weight:normal; letter-spacing:.04em;}
+  .card > .lede{color:#5d5d5d; font-size:13.5px; margin:-4px 0 18px;}
+  .explain{background:#FBF8F0; border:1px solid #EFE6CE; border-radius:6px; padding:14px 16px; margin:0 0 16px;
+    font-size:13px; color:#5b5645;}
+  .explain strong{color:var(--dark);}
+  .explain p{margin:6px 0;}
+  .explain .eg{display:block; margin-top:8px; padding-top:8px; border-top:1px dashed #E4D8B4; color:#6b6656; font-style:italic;}
+  .notfor{background:#FBF3EF; border:1px solid #EAD8CF; border-left:4px solid #C08457; border-radius:6px;
+    padding:12px 15px; margin:0 0 16px; font-size:13px; color:#6a4b3a;}
+  .notfor strong{color:#5a3d2e;}
+
+  .subhead{font-size:13px; font-weight:bold; color:var(--dark); letter-spacing:.06em;
+    text-transform:uppercase; margin:22px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border-soft);}
+  .subhead:first-child{margin-top:0;}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 18px;}
+  .grid .full{grid-column:1 / -1;}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  .field{display:flex; flex-direction:column; gap:5px;}
+  .field.full{grid-column:1 / -1;}
+  label.lbl{font-size:13px; font-weight:bold; color:var(--dark);}
+  .req{color:var(--gold); margin-left:2px;}
+  .help{font-size:12px; color:var(--sub); margin-top:-1px;}
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea{
+    font-family:var(--font); font-size:14px; color:var(--body); background:#fff;
+    border:1px solid var(--border); border-radius:5px; padding:9px 11px; width:100%;
+    transition:border-color .15s, box-shadow .15s;}
+  textarea{resize:vertical; min-height:74px; line-height:1.45;}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,150,46,.16);}
+  input.invalid, select.invalid, textarea.invalid{border-color:var(--err); background:var(--err-bg);}
+  fieldset.fs-bad .opts{outline:2px solid var(--err); outline-offset:6px; border-radius:6px;}
+  .opt-pill.pill-bad label{border-color:var(--err); background:var(--err-bg);}
+  select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat; background-position:right 11px center; padding-right:30px; cursor:pointer;}
+
+  .opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .opt-pill{position:relative;}
+  .opt-pill input{position:absolute; opacity:0; width:0; height:0;}
+  .opt-pill label{display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none;
+    border:1px solid var(--border); border-radius:6px; padding:8px 13px; font-size:13.5px;
+    color:var(--body); background:#fff; transition:.15s;}
+  .opt-pill input:focus-visible + label{box-shadow:0 0 0 3px rgba(184,150,46,.18);}
+  .opt-pill input:checked + label{border-color:var(--dark); background:var(--dark); color:#fff; font-weight:bold;}
+  .opt-pill input:checked + label .tick{opacity:1;}
+  .opt-pill .tick{width:14px; height:14px; opacity:.25;}
+  fieldset{border:none; margin:0; padding:0; min-width:0;}
+
+  .reveal{display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);}
+  .reveal.on{display:block;}
+  .talknote{background:#FBF3EF; border:1px solid #EAD8CF; border-radius:6px; padding:11px 14px; margin:0 0 10px;
+    font-size:12.5px; color:#6a4b3a;}
+
+  /* standard transaction profile (read-only) */
+  .txnwrap{overflow-x:auto; margin-top:4px; border:1px solid var(--border-soft); border-radius:8px;}
+  table.txn{border-collapse:collapse; width:100%; min-width:600px; font-size:13px;}
+  table.txn th, table.txn td{border:1px solid var(--border); padding:8px 10px; text-align:center; vertical-align:middle;}
+  table.txn thead th{background:var(--dark); color:#fff; font-weight:bold; font-size:11.5px; letter-spacing:.02em;}
+  table.txn thead th.grp{background:var(--dark-2);}
+  table.txn tbody th{background:var(--lblbg); color:var(--dark); text-align:left; font-weight:bold; white-space:nowrap;}
+  table.txn tbody td{color:var(--dark); font-weight:600;}
+  table.txn tbody tr:nth-child(even) td{background:#FBFAF6;}
+
+  .party{border:1px solid var(--border-soft); border-radius:8px; padding:18px 20px; margin:14px 0;
+    background:#FCFCFB; position:relative;}
+  .party-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .party-head .pt{font-size:13px; font-weight:bold; color:var(--dark); letter-spacing:.05em; text-transform:uppercase;}
+  .btn-add{display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--dark);
+    border:1.5px solid var(--dark); border-radius:6px; padding:9px 16px; font-size:13.5px;
+    font-weight:bold; cursor:pointer; font-family:var(--font); transition:.15s; margin-top:6px;}
+  .btn-add:hover{background:var(--dark); color:#fff;}
+  .btn-rm{background:none; border:none; color:var(--sub); font-size:12.5px; cursor:pointer;
+    font-family:var(--font); text-decoration:underline; padding:4px;}
+  .btn-rm:hover{color:var(--err);}
+
+  .submitbar{margin-top:30px; padding-top:24px; border-top:2px solid var(--gold);}
+  .submitbar .ready{font-size:14px; color:#5d5d5d; margin:0 0 16px;}
+  .btn-primary{display:inline-flex; align-items:center; gap:10px; background:var(--dark); color:#fff;
+    border:2px solid var(--dark); border-radius:7px; padding:14px 30px; font-size:15px;
+    font-weight:bold; letter-spacing:.03em; cursor:pointer; font-family:var(--font); transition:.18s;}
+  .btn-primary:hover{background:#fff; color:var(--dark); border-color:var(--gold);}
+  .btn-secondary{display:inline-flex; align-items:center; gap:8px; background:none; color:var(--dark);
+    border:none; padding:14px 6px; font-size:13.5px; cursor:pointer; font-family:var(--font);
+    text-decoration:underline; margin-left:10px;}
+  .btn-secondary:hover{color:var(--gold);}
+  .actions{display:flex; align-items:center; flex-wrap:wrap; gap:6px;}
+
+  .errsum{display:none; background:var(--err-bg); border:1px solid #E7C3C3; border-left:4px solid var(--err);
+    border-radius:6px; padding:14px 18px; margin:20px 0; color:#7a2727; font-size:13.5px;}
+  .errsum.on{display:block;}
+  .errsum strong{color:var(--err);}
+  .errsum ul{margin:8px 0 0; padding-left:20px;}
+
+  .panel{display:none; border-radius:8px; padding:26px 28px; margin:24px 0; box-shadow:var(--shadow);}
+  .panel.on{display:block;}
+  .panel.success{background:#F1F8F3; border:1px solid #CBE5D3; border-left:4px solid var(--ok);}
+  .panel.success h2{color:var(--ok); margin:0 0 8px; font-size:19px;}
+  .panel.fallback{background:#fff; border:1px solid var(--border-soft); border-left:4px solid var(--gold);}
+  .panel.fallback h2{color:var(--dark); margin:0 0 8px; font-size:18px;}
+  .panel p{font-size:14px; color:#4a4a4a; margin:8px 0;}
+  .panel .big{font-size:15px; color:var(--dark);}
+  .panel textarea{margin-top:12px; min-height:150px; font-size:12px; font-family:ui-monospace,Menlo,Consolas,monospace; background:#FCFBF8;}
+
+  .foot{margin-top:46px; padding-top:18px; border-top:1px solid var(--border-soft);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    color:var(--sub); font-size:11.5px; letter-spacing:.03em;}
+  .conf{font-style:italic;}
+  .staff{margin-top:18px; font-size:11.5px; color:#b3b3b3;}
+  .staff button{background:none; border:none; color:#b3b3b3; text-decoration:underline;
+    font-size:11.5px; cursor:pointer; font-family:var(--font);}
+  .staff button:hover{color:var(--sub);}
+
+  @media print{
+    body{background:#fff} .intro,.btn-add,.btn-rm,.submitbar,.staff,.errsum{display:none!important}
+    .card{box-shadow:none; border:1px solid #ccc; break-inside:avoid;}
+  }
+
+  .docrow{border-bottom:1px dashed var(--border-soft); padding:10px 0;}
+  .docrow:last-of-type{border-bottom:none;}
+  .subq{margin:18px 0 0; padding-top:16px; border-top:1px dashed var(--border);}
+  .persontitle{font-size:14px; font-weight:bold; color:var(--dark); margin:16px 0 10px;}
+
+  /* sh_sow additions */
+  .reveal.cardwrap{margin:0; padding:0; border:0;}
+  .reveal.inline{margin:0; padding:0; border:0;}
+  .reveal.inline.on{display:contents;}
+  .party.slot{margin:14px 0;}
+  .party.slot.reveal{padding:18px 20px; border:1px solid var(--border-soft);}
+  .decl{border:1px solid var(--border); border-radius:4px; background:#fff; padding:30px 34px; margin:4px 0 8px;
+    font-family:Georgia, "Times New Roman", serif; font-size:14px; line-height:1.7; color:#222; white-space:pre-wrap;
+    max-height:620px; overflow:auto; box-shadow:inset 0 0 0 6px #F6F4EE;}
+  @media (max-width:620px){.decl{padding:20px 16px; font-size:13px;}}
+  ul.flags{border-left:4px solid var(--gold); padding:4px 0 4px 30px; margin:8px 0; font-size:13.5px;}
+  ul.flags li{margin:4px 0;}
+</style>
+</head>
+<body>
+<div class="masthead"><div class="inner">
+  <div class="firm">SULLIVAN&nbsp;<span class="amp">HART</span></div>
+  <div class="rule"></div>
+  <h1>Source of Wealth and Funds</h1>
+  <div class="sub"><span id="client-id-label">SH000</span> &nbsp;•&nbsp; Private &amp; Confidential</div>
+</div></div>
+<div class="wrap">
+  <div class="intro" id="intro"></div>
+  <div id="saver" class="saver" style="display:none">
+    <span id="saver-text">Your answers save automatically on this device, so you can close this window and come back to finish later.</span>
+    <button type="button" id="btn-startover" class="saver-btn">Start over</button>
+  </div>
+  <div id="form-root"></div>
+  <div class="errsum" id="errsum"><strong>A few items still need attention.</strong> Please check the boxes highlighted below:<ul id="errlist"></ul></div>
+  <div class="submitbar" id="submitbar">
+    <p class="ready">When everything is filled in, press Submit. If you'd rather not submit online, you can download your answers and email them to us instead.</p>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="btn-submit">Submit my answers &nbsp;→</button>
+      <button type="button" class="btn-secondary" id="btn-download">or download my answers to email</button>
+    </div>
+    <div class="staff"><span>Staff use:</span>
+      <button type="button" id="btn-txt">copy field export (TSV)</button> &nbsp;·&nbsp;
+      <button type="button" id="btn-map">copy fill guide</button></div>
+  </div>
+  <div class="panel success" id="panel-success">
+    <h2>✓ Received — thank you</h2>
+    <p class="big">Your answers have reached Sullivan Hart. We'll review them, prepare your declaration for signing, and contact you to arrange the remote notary session.</p><p>If you have not yet uploaded your records, use the secure folder link in our email.</p>
+    <p>You may now close this window.</p>
+  </div>
+  <div class="panel fallback" id="panel-fallback">
+    <h2>Almost done — one small step</h2>
+    <p class="big">Your answers have been saved to a file on your device (look in your <strong>Downloads</strong> folder for a file beginning <strong>SH_SoW</strong>).</p>
+    <p><strong>Please reply to our email and attach that file.</strong></p>
+    <p style="font-size:13px; color:#888">If the download did not start, copy the text below and paste it into your reply instead:</p>
+    <textarea id="fallback-text" readonly onclick="this.select()"></textarea>
+  </div>
+  <div class="foot"><span>Sullivan Hart &nbsp;•&nbsp; Private &amp; Confidential</span><span class="conf">This form and its contents are confidential.</span></div>
+</div>
+<script>
+/* =====================================================================
+   SULLIVAN HART — SOURCE OF WEALTH & FUNDS DECLARATION FORM  (sh_sow_v1)
+   Gathers what the firm needs to prepare a client's sworn source-of-wealth
+   and source-of-funds declaration. The client sees a draft of the
+   declaration build as they answer; the firm prepares the signing version.
+
+   Lineage: drafted in Chat for SH026 (Nov 2026) as a step-by-step page;
+   rebuilt 5 Nov 2026 on the firm's standard form engine, sh_update_v2
+   (sh008-update, 5 Nov 2026). It is one page of numbered cards, same
+   engine and same conventions:
+     - firm Formspree endpoint; payload = Readable_Summary, Fill_Guide_Mapping,
+       Draft_Declaration, Field_Export_TSV, _client_id, _form_version, _subject;
+       offline download/copy fallback on any failure
+     - "On file": Still correct / Changed + a box for the new detail
+     - fields inside hidden sections are neither required nor exported
+     - save/restore of touched fields only, so pre-fills always show the
+       firm's latest wording
+     - staff links: copy field export (TSV), copy fill guide
+   Additions to the engine for this form: reveals can follow a checkbox
+   group as well as a radio; "Add another" rows (exchanges, custodians,
+   assets, stages); a live draft-declaration card.
+
+   PER CLIENT: copy this file as sh0XX_sow.html and edit ONLY the block
+   between the CLIENT DATA markers. Nothing else changes per client.
+
+   PUBLIC HOSTING: the SH-Intake repo is public, so this page carries NO
+   identifiers and NO holdings figures — no dates of birth, passport, tax or
+   phone numbers, street addresses, balances, weights or coin counts. Personal
+   details on file show as short hints ("ending 7BI", "your address in …").
+   Holdings the client has told us about are named (no figures) and the client
+   enters the actual figures from statements or a count (RH 15 Nov 2026: the
+   declaration needs actual amounts, not the rough figures from a call). Full
+   values stay in the ClientProfile; the signing version takes them from there.
+
+   NEUTRAL WORDING (RH 2026Oct23): nothing the client reads names the
+   registered agent or the bank. The firm inserts the registered agent's name
+   in the signing version.
+   ===================================================================== */
+
+/* ===================== CLIENT DATA — BEGIN ===================== */
+const CONFIG = {
+  clientId: "SH026",
+  entityName: "Cherryhill Trust Foundation",
+  roleClause: "of which I am the Authorized Representative",
+  exhibitPrefix: "DK",
+  digitalFocus: true,                 // the bitcoin card opens with "Bitcoin or other digital assets" ticked
+  metalsFocus: true,                  // the precious metals card opens with "Precious metals" ticked
+  metalsCustodians: ["Monetary Metals"],
+  holdingsContext: "On our call on 5 November",
+  holdings: [
+    { key:"MM",       kind:"metals_custodian", label:"Precious metals held with Monetary Metals" },
+    { key:"Cash",     kind:"cash",             label:"Cash at your bank" },
+    { key:"Physical", kind:"metals_physical",  label:"Gold and silver in your possession" },
+    { key:"BTC",      kind:"btc",              label:"Bitcoin" }
+  ],
+  formEndpoint: "https://formspree.io/f/mkgvyyop"
+};
+const AR = { key:"DK", first:"Daniel", full:"Daniel Kowalewski",
+  cit:"Canada",
+  passport:{ label:"Canadian passport", hint:"Canadian passport ending 7BI, valid to January 2035" },
+  addr:"your address in Bailieboro, Ontario", tel:"ending 3691", email:"your pm.me address",
+  wealthSources:["Investments","Inheritance or gift","Bitcoin or other digital assets","Precious metals"],
+  wealthCountry:"Canada", taxCountries:"Canada" };
+/* ===================== CLIENT DATA — END ======================= */
+/*
+   CLIENT DATA reference
+   CONFIG.clientId ........ SH number; stamps the page and the submission
+   CONFIG.entityName ...... the Multiform Trust Foundation, as registered or accepted
+   CONFIG.roleClause ...... the declarant's role, firm terminology
+   CONFIG.exhibitPrefix ... declarant's initials, for exhibit numbers (DK-1 …)
+   CONFIG.digitalFocus .... true ticks "Bitcoin or other digital assets" (opens the bitcoin card)
+   CONFIG.metalsFocus ..... true ticks "Precious metals" (opens the precious metals card)
+   CONFIG.metalsCustodians  custodians or platforms the firm knows of: pre-named rows, and the
+                            name on the statements record ([] = the client names them)
+   CONFIG.holdingsContext . when the client told us about the holdings, as the client should read it
+   CONFIG.holdings[] ...... holdings the client has told us about. The form names each one and asks for
+                            the ACTUAL figures (statement or count, with a date). NEVER put a figure here
+                            (public repo); the reported figures live in the ClientProfile. Per entry:
+                              key    field prefix (Hold_<key>_…), unique
+                              kind   metals_custodian (oz gold, oz silver, other metal, USD value, statement date)
+                                     cash (balance, currency, bank name, statement date)
+                                     metals_physical (items, total oz gold, total oz silver, basis of the figures)
+                                     btc (amount to the decimal, date checked; drops the BTC amount question)
+                                     other (amount, as-at date)
+                              label  what the client reads, and the line in the declaration
+   CONFIG.formEndpoint .... always the firm Formspree endpoint (https://formspree.io/f/mkgvyyop)
+   AR ..................... the declarant (full name is shown, RH 2026Oct07). Hints to confirm, null = ask:
+                              cit, passport {label, hint}, addr, tel, email
+                            Pre-fills the client corrects: wealthSources (labels from WEALTH_SOURCES),
+                            wealthCountry, taxCountries
+*/
+
+const FORM_VERSION = "sh_sow_v1/" + CONFIG.clientId;
+const HOLD = CONFIG.holdings || [];
+const holdKind = k => HOLD.find(e=>e.kind===k);
+const isZero = v => /^\s*0+(\.0+)?\s*$/.test(v||"");
+function ozPart(gold, silver, other){ const p=[];
+  if(gold && !isZero(gold)) p.push(gold+" oz gold"); if(silver && !isZero(silver)) p.push(silver+" oz silver"); if(other) p.push(other);
+  return p.length ? joinAnd(p) : null; }
+/* one holding, as the declaration and the fill guide state it */
+function holdingText(e, g, gap){ if(!e) return null; const v=f=>g(`Hold_${e.key}_${f}`);
+  if(e.kind==="metals_custodian") return `${ozPart(v("GoldOz"),v("SilverOz"),v("Other"))||gap}, valued at USD ${v("USD")||gap} on the statement dated ${v("Date")||gap}`;
+  if(e.kind==="cash") return `${v("Currency")?v("Currency")+" ":""}${v("Amount")||gap}${v("Bank")?" at "+v("Bank"):""}, per the statement dated ${v("Date")||gap}`;
+  if(e.kind==="metals_physical"){ const basis={"My own count":"by my own count","Dealer receipts or invoices":"as shown on my dealer receipts or invoices","An estimate":"as my best estimate"}[v("Basis")];
+    return `${ozPart(v("GoldOz"),v("SilverOz"))||gap}${v("Items")?" ("+v("Items").replace(/\s*\n\s*/g,"; ").replace(/[.;]\s*$/,"")+")":""}${basis?", "+basis:""}`; }
+  if(e.kind==="btc") return `${v("Amount")||gap} BTC, as at ${v("Date")||gap}`;
+  return `${v("Amount")||gap}, as at ${v("Date")||gap}`; }
+const FROM_FILE = "[from our file]";
+const MONTHS = [["January","Jan"],["February","Feb"],["March","Mar"],["April","Apr"],
+  ["May","May"],["June","Jun"],["July","Jul"],["August","Aug"],["September","Sep"],
+  ["October","Oct"],["November","Nov"],["December","Dec"]];
+
+const SRC_DIGITAL = "Bitcoin or other digital assets", SRC_METALS = "Precious metals";
+const WEALTH_SOURCES = ["Employment","A business I built or sold","Investments","Real estate","Inheritance or gift",SRC_DIGITAL,SRC_METALS,"Other"];
+const ACQ = ["Bought on an exchange","Bought person-to-person or over the counter","Mined it","Received it as payment for work or goods","Received it as a gift","Other"];
+const CUSTODY = ["On an exchange","Hardware wallet","Software wallet","A mix of these"];
+const HELD_PHYS = "In my possession", HELD_CUST = "With a custodian or platform";
+const METAL_PAID = ["Cash","Bank transfer","Crypto","Other"];
+const SERIALS = ["Yes","No","For some of them"];
+const RECEIPTS = ["Clear and legible","Faded or partly legible","Some clear, some faded or missing","Lost or missing"];
+const CUST_FUNDED = ["Bank transfer","Deposited metal I already owned","Both","Other"];
+const METAL_TYPES = ["Precious metals — in my possession","Precious metals — held with a custodian or platform"];
+const ASSET_TYPES = ["Bitcoin","Other digital assets","Bank account","Brokerage or investment account","Real estate","Business interest"].concat(METAL_TYPES,["Other"]);
+const FUNDS_FORM = ["As bitcoin","Converted to dollars first","Some of each","Not decided yet"];
+const CONFIRM_OPTS = ["I confirm","I'd like to discuss"];
+const custNames = () => (CONFIG.metalsCustodians||[]).join(" or ");
+/* records: [label the client ticks, shown when {name, value} (null = always), exhibit wording] */
+const RECORDS = [
+  ["Exchange account statements or transaction history", {name:"WealthSources", value:SRC_DIGITAL}],
+  ["Bank statements showing money sent to buy bitcoin", {name:"WealthSources", value:SRC_DIGITAL}],
+  ["A list of public wallet addresses", {name:"WealthSources", value:SRC_DIGITAL}],
+  ["Mining records (pool payouts, equipment purchases)", {name:"BTC_Acq", value:"Mined it"}],
+  [`${custNames()||"Custodian or platform"} statements`, {name:"WealthSources", value:SRC_METALS}],
+  ["Bank statements showing the money used to buy metals or fund a metals account", {name:"WealthSources", value:SRC_METALS}],
+  ["Dealer receipts (please scan faded ones anyway)", {name:"WealthSources", value:SRC_METALS}, "Dealer receipts for precious metals, scanned as they are"],
+  ["Invoices reissued by the dealer", {name:"WealthSources", value:SRC_METALS}, "Dealer-reissued invoices for precious metals"],
+  ["Photos of bars or coins showing serial numbers or assay cards", {name:"WealthSources", value:SRC_METALS}],
+  ["Bank or card records of metal purchases", {name:"WealthSources", value:SRC_METALS}],
+  ["A current statement for the account the funds will come from", null],
+  ["Tax returns (the summary page is enough)", null],
+  ["Employment letters or pay records", {name:"WealthSources", value:"Employment"}],
+  ["Business records: registration, accounts or sale agreement", {name:"WealthSources", value:"A business I built or sold"}],
+  ["Brokerage or custodian statements", {name:"WealthSources", value:"Investments"}],
+  ["Property records: deed, sale agreement or closing statement", {name:"WealthSources", value:"Real estate"}],
+  ["Will, probate grant or gift letter", {name:"WealthSources", value:"Inheritance or gift"}]];
+const STATEMENTS = [
+  ["crime","The wealth and funds I describe are not derived from any criminal or unlawful activity.","Not derived from criminal or unlawful activity"],
+  ["sanctions","I am not the subject of any sanctions, and I have no connection to any sanctioned person or jurisdiction.","Sanctions"],
+  ["bankrupt","I have never been declared bankrupt or insolvent.","Bankruptcy or insolvency"],
+  ["conviction","I have never been convicted of fraud or of any offence involving financial services.","Fraud or financial-services convictions"],
+  ["tax","I have met my tax reporting and payment obligations in the countries named below in respect of the wealth and funds I describe.","Tax reporting and payment obligations"],
+  ["notify","I will notify the registered agent, through Sullivan Hart, of any material change to this information.","Notifying material changes"]];
+const SLOTS = { Stage:5, Exch:4, Cust:3, Asset:4 };
+
+/* ---------- small builders ---------- */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const idOf = n => "f_"+n.replace(/[^A-Za-z0-9_]/g,"_");
+const star = req => req ? '<span class="req">★</span>' : '';
+const TICK = '<svg class="tick" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function fieldText(name, label, o={}){
+  const t = o.type || "text";
+  return `<div class="field${o.half===false?' full':''}">
+    <label class="lbl" for="${idOf(name)}">${esc(label)}${star(o.req)}</label>
+    ${o.help?`<span class="help">${esc(o.help)}</span>`:''}
+    <input type="${t}" id="${idOf(name)}" name="${name}" data-req="${o.req?1:0}" data-label="${esc(label)}"
+      ${o.value!=null?`value="${esc(o.value)}"`:''} ${o.placeholder?`placeholder="${esc(o.placeholder)}"`:''}>
+  </div>`;
+}
+function fieldArea(name, label, o={}){
+  return `<div class="field full">
+    <label class="lbl" for="${idOf(name)}">${esc(label)}${star(o.req)}</label>
+    ${o.help?`<span class="help">${esc(o.help)}</span>`:''}
+    <textarea id="${idOf(name)}" name="${name}" data-req="${o.req?1:0}" data-label="${esc(label)}"
+      ${o.placeholder?`placeholder="${esc(o.placeholder)}"`:''}>${o.value!=null?esc(o.value):''}</textarea>
+  </div>`;
+}
+function fieldSelect(name, label, opts, o={}){
+  const options = [ (o.value!=null? '' : '<option value="">— select —</option>') ]
+    .concat(opts.map(v=>`<option value="${esc(v)}" ${o.value===v?'selected':''}>${esc(v)}</option>`)).join("");
+  return `<div class="field${o.half===false?' full':''}">
+    <label class="lbl" for="${idOf(name)}">${esc(label)}${star(o.req)}</label>
+    ${o.help?`<span class="help">${esc(o.help)}</span>`:''}
+    <select id="${idOf(name)}" name="${name}" data-req="${o.req?1:0}" data-label="${esc(label)}">${options}</select>
+  </div>`;
+}
+function fieldRadio(name, label, opts, o={}){
+  const pills = opts.map((v,i)=>`<span class="opt-pill">
+    <input type="radio" id="${idOf(name)}_${i}" name="${name}" value="${esc(v)}" ${o.value===v?'checked':''}>
+    <label for="${idOf(name)}_${i}">${esc(v)}</label></span>`).join("");
+  return `<fieldset class="field${o.half===false?' full':''}" data-radio="${name}" data-req="${o.req?1:0}" data-label="${esc(label)}">
+    <label class="lbl">${esc(label)}${star(o.req)}</label>
+    ${o.help?`<span class="help">${esc(o.help)}</span>`:''}
+    <div class="opts">${pills}</div></fieldset>`;
+}
+function fieldChecks(name, label, opts, o={}){
+  const vals = o.value || [];
+  const pills = opts.map((v,i)=>`<span class="opt-pill">
+    <input type="checkbox" id="${idOf(name)}_${i}" name="${name}" value="${esc(v)}" ${vals.includes(v)?'checked':''}>
+    <label for="${idOf(name)}_${i}">${TICK}${esc(v)}</label></span>`).join("");
+  return `<fieldset class="field full" data-checks="${name}" data-req="${o.req?1:0}" data-label="${esc(label)}">
+    <label class="lbl">${esc(label)}${star(o.req)}</label>
+    ${o.help?`<span class="help">${esc(o.help)}</span>`:''}
+    <div class="opts">${pills}</div></fieldset>`;
+}
+const reveal = (forName, on, inner) => `<div class="reveal" data-revealfor="${forName}" data-revealon="${esc(on)}">${inner}</div>`;
+
+/* "We have X on file" — confirm, or reveal a box for the new value. No hint: ask outright. */
+function confirmField(name, label, hint, o={}){
+  if (!hint) return o.area ? fieldArea(name, label, {req:o.req!==false, help:o.help, placeholder:o.placeholder})
+                           : fieldText(name, label, {req:o.req!==false, half:false, help:o.help, placeholder:o.placeholder, type:o.type});
+  const st = name+"_Status";
+  return `<div class="field full">`+
+    fieldRadio(st, label, ["Still correct","Changed"], {req:true, half:false, help:`On file: ${hint}`})+
+    reveal(st, "Changed", `<div class="grid">`+
+      (o.area ? fieldArea(name, `${label} — new`, {req:true, placeholder:o.placeholder})
+              : fieldText(name, `${label} — new`, {req:true, half:false, placeholder:o.placeholder, type:o.type}))+
+    `</div>`)+`</div>`;
+}
+
+
+/* ---------- builders added for this form ---------- */
+/* "Add another" rows: pre-rendered, shown one at a time. A hidden row is a closed .reveal, so the engine
+   neither requires nor exports it. */
+function slots(prefix, title, inner, addLabel){
+  const count=SLOTS[prefix]; let h="";
+  for (let i=1;i<=count;i++) h += `<div class="party slot reveal${i===1?" on":""}" data-slot="${prefix}" data-n="${i}">
+    <div class="party-head"><span class="pt">${title} ${i}</span>${i>1?`<button type="button" class="btn-rm" data-slotrm="${prefix}" data-n="${i}">Remove</button>`:""}</div>
+    <div class="grid">${inner(i)}</div></div>`;
+  return h + `<button type="button" class="btn-add" data-slotadd="${prefix}">+ ${addLabel}</button>`;
+}
+function recordChecks(){
+  return `<fieldset class="field full" data-checks="Records" data-req="0" data-label="Records you can provide">
+    <label class="lbl">Records you can provide (tick all that apply)</label><div class="opts">`+
+    RECORDS.map(([l,when],i)=>{ const pill=`<span class="opt-pill"><input type="checkbox" id="f_Records_${i}" name="Records" value="${esc(l)}"><label for="f_Records_${i}">${TICK}${esc(l)}</label></span>`;
+      return when ? `<span class="reveal inline" data-revealfor="${when.name}" data-revealon="${esc(when.value)}">${pill}</span>` : pill; }).join("")+
+    `</div></fieldset>`;
+}
+function holdingFields(e){ const k=`Hold_${e.key}_`, DATE="e.g. 31 October 2026"; let f="";
+  if(e.kind==="metals_custodian") f =
+    fieldText(k+"GoldOz","Ounces of gold",{req:true, help:"From your latest statement. Enter 0 if none.", placeholder:"e.g. 52.375"})+
+    fieldText(k+"SilverOz","Ounces of silver",{req:true, help:"Enter 0 if none.", placeholder:"e.g. 4,210.5"})+
+    fieldText(k+"Other","Any other metal held there (optional)",{half:false, placeholder:"e.g. 20 oz platinum"})+
+    fieldText(k+"USD","Value shown on the statement (USD)",{req:true, placeholder:"e.g. 125,000"})+
+    fieldText(k+"Date","Statement date",{req:true, placeholder:DATE});
+  else if(e.kind==="cash") f =
+    fieldText(k+"Amount","Balance",{req:true, help:"From your latest statement. If it is spread over more than one account, add them together and explain in the note below.", placeholder:"e.g. 87,250.40"})+
+    fieldText(k+"Currency","Currency",{req:true, placeholder:"e.g. CAD or USD"})+
+    fieldText(k+"Bank","Bank (name only, no account numbers)",{})+
+    fieldText(k+"Date","Statement date",{req:true, placeholder:DATE});
+  else if(e.kind==="metals_physical") f =
+    fieldArea(k+"Items","What you have",{req:true, help:"Bars and coins by type: how many, and the weight of each.", placeholder:"e.g. 4 × 10 oz gold bars; 250 × 1 oz silver Maple Leaf coins; 3 × 10 oz silver bars"})+
+    fieldText(k+"GoldOz","Total ounces of gold",{req:true, placeholder:"e.g. 40"})+
+    fieldText(k+"SilverOz","Total ounces of silver",{req:true, placeholder:"e.g. 450"})+
+    fieldRadio(k+"Basis","These figures come from",["My own count","Dealer receipts or invoices","An estimate"],{req:true, half:false});
+  else if(e.kind==="btc") f =
+    fieldText(k+"Amount","Amount (BTC), to the decimal",{req:true, help:"As your wallet or exchange shows it.", placeholder:"e.g. 2.04128"})+
+    fieldText(k+"Date","Date you checked it",{req:true, placeholder:"e.g. 15 November 2026"});
+  else f = fieldText(k+"Amount","Amount",{req:true})+fieldText(k+"Date","As at",{req:true, placeholder:DATE});
+  return `<div class="party"><div class="party-head"><span class="pt">${esc(e.label)}</span></div><div class="grid">${f}</div></div>`; }
+
+/* =====================  BUILD THE FORM  ===================== */
+const root = document.getElementById("form-root");
+document.getElementById("client-id-label").textContent = CONFIG.clientId;
+
+document.getElementById("intro").innerHTML =
+ `<h2>Your source of wealth and funds declaration</h2>
+  <p>The registered agent for ${esc(CONFIG.entityName)} needs a clear picture of how you built your wealth and where the funds for the structure come from. Where records are thin, a sworn declaration in your own words is the accepted way to give it. This form gathers what we need to prepare it.</p>
+  <ol class="steps">
+    <li>Where we already hold your personal details, they show as <strong>On file</strong>: tick <em>Still correct</em>, or <em>Changed</em> and enter the new detail. For your security this page never shows full numbers or addresses.</li>
+    <li>For your main holdings we need the <strong>actual figures</strong>, taken from your latest statements, your wallet, or your own count. Have those to hand.</li>
+    <li>Answer the rest in your own words; approximate years are fine. Allow 30 to 40 minutes.</li>
+    <li>Tick the records you can provide and upload them through the secure folder link in our email. Then read the draft declaration at the end and press <strong>Submit</strong>.</li>
+  </ol>
+  <p class="note">Nothing is signed yet. We turn your answers into your declaration, go through it with you, and arrange a remote session with an Oregon notary for you to swear it.</p>`;
+
+let html = "", n = 0;
+const sec = (title, opt, inner, id) => { n++;
+  return `<div class="card"${id?` id="${id}"`:""}><div class="card-head"><span class="badge">${n}</span>
+    <h2>${title}${opt?` <span class="opt">${opt}</span>`:''}</h2></div>${inner}</div>`; };
+
+/* 1 — The declarant */
+html += sec(esc(AR.full), "your details",
+  `<div class="explain">These details open your declaration. Where you see <strong>On file</strong>, tick <em>Still correct</em> or <em>Changed</em> and enter the new detail. Your date of birth and the full passport number come from our file.</div><div class="grid">`+
+  confirmField(`${AR.key}_Citizenship`, "Citizenship(s)", AR.cit, {placeholder:"Every country of which you are a citizen"})+
+  confirmField(`${AR.key}_Passport`, AR.passport.label, AR.passport.hint, {placeholder:"Number and expiry date"})+
+  confirmField(`${AR.key}_Address`, "Residential address", AR.addr, {area:true, placeholder:"Street, town, postcode, country — no P.O. boxes"})+
+  confirmField(`${AR.key}_Mobile`, "Mobile phone, for scheduling the notary", AR.tel, {type:"tel", placeholder:"With country code"})+
+  confirmField(`${AR.key}_Email`, "Email", AR.email, {type:"email"})+
+  `</div>`);
+
+/* 2 — How the wealth was built */
+html += sec("How you built your wealth", "",
+  `<div class="explain">Tell the story in date order: what you did, where, and roughly what it produced. A few lines per stage is enough.</div><div class="grid">`+
+  fieldChecks("WealthSources", "Where your wealth came from (tick all that apply)", WEALTH_SOURCES,
+    {req:true, value:(AR.wealthSources||[]).concat(CONFIG.digitalFocus?[SRC_DIGITAL]:[], CONFIG.metalsFocus?[SRC_METALS]:[]),
+     help:(AR.wealthSources||[]).length?"We've ticked what you told us at intake. Please correct it.":null})+
+  fieldText("Countries_of_Wealth", "Countries where your wealth was built", {req:true, half:false, value:AR.wealthCountry||null})+
+  `</div><div class="subhead" style="margin-top:22px">Stages, in date order</div>`+
+  slots("Stage", "Stage", i=>
+    fieldText(`Stage${i}_Years`, "Years", {placeholder:"e.g. 2012 to 2018"})+
+    fieldText(`Stage${i}_Country`, "Country")+
+    fieldText(`Stage${i}_What`, "What happened", {req:i===1, half:false, placeholder:"e.g. worked as a contract engineer; bought gold and bitcoin from savings"})+
+    fieldText(`Stage${i}_Amount`, "Roughly what it produced or was worth (optional)", {half:false, placeholder:"e.g. about USD 90,000 a year"}), "Add another stage")+
+  `<div class="grid" style="margin-top:14px">`+fieldArea("Wealth_Summary", "Anything that ties the story together (optional)", {})+`</div>`);
+
+/* 3 — Bitcoin (opens when the source is ticked) */
+html += `<div class="reveal cardwrap" data-revealfor="WealthSources" data-revealon="${esc(SRC_DIGITAL)}">`+
+ sec("Bitcoin and digital assets", "",
+  `<div class="explain">Bitcoin is a large part of your picture, so it will need to be traced: how you acquired it, where the money to buy it came from, and where it has been held.</div>
+   <div class="notfor"><strong>Never share private keys, seed phrases or recovery words</strong> with anyone, including us. Public wallet addresses are safe to share.</div><div class="grid">`+
+  fieldText("BTC_FirstYear", "Year you first acquired bitcoin", {req:true, placeholder:"e.g. 2014"})+`<div></div>`+
+  fieldChecks("BTC_Acq", "How you acquired it (tick all that apply)", ACQ, {req:true})+
+  `</div>`+reveal("BTC_Acq","Other",`<div class="grid">`+fieldText("BTC_AcqOther","Describe the other way",{req:true, half:false})+`</div>`)+
+  `<div class="grid" style="margin-top:14px">`+
+  fieldArea("BTC_FiatSource", "Where the money you used to buy bitcoin came from", {req:true, help:"If you mined it or were paid in it, say that instead.", placeholder:"e.g. savings from my salary at …, paid into my account at … bank"})+
+  `</div><div class="subhead" style="margin-top:22px">Exchanges and platforms you have used</div>`+
+  slots("Exch", "Exchange", i=>
+    fieldText(`Exch${i}_Name`, "Name", {placeholder:"e.g. Coinbase, Kraken"})+
+    fieldText(`Exch${i}_Years`, "Years used", {placeholder:"e.g. 2014 to 2021"})+
+    fieldSelect(`Exch${i}_Status`, "Account status", ["Still open","Closed","Platform no longer exists"])+
+    fieldSelect(`Exch${i}_History`, "Can you download your history?", ["Yes","No","Not sure"]), "Add another exchange")+
+  `<div class="subhead" style="margin-top:22px">What you hold now</div><div class="grid">`+
+  fieldRadio("BTC_Custody", "Where it is held", CUSTODY, {req:true, half:false})+
+  (holdKind("btc") ? `<p class="help full" style="grid-column:1/-1; margin:0">You give the amount you hold, from your wallet, in <strong>What you hold now</strong> below.</p>`
+    : fieldText("BTC_Holding", "Approximate amount (BTC)", {req:true, placeholder:"e.g. 12.5"})+fieldText("BTC_HoldingUSD", "Approximate value (USD)", {placeholder:"e.g. 1,100,000"}))+
+  fieldRadio("BTC_Sold", "Have you sold or exchanged any bitcoin?", ["Yes","No"], {req:true, half:false})+
+  `</div>`+reveal("BTC_Sold","Yes",`<div class="grid">`+fieldArea("BTC_SoldDetail","Roughly when, how much, and what you received",{req:true})+`</div>`)+
+  `<div class="grid" style="margin-top:14px">`+
+  fieldRadio("BTC_Addresses", "Can you share public wallet addresses so the holdings can be traced?", ["Yes","I'd like to discuss this first"], {req:true, half:false})+
+  `</div>`)+`</div>`;
+
+/* 4 — Precious metals (opens when the source is ticked) */
+const heldDefault = [].concat(holdKind("metals_physical")?[HELD_PHYS]:[], (holdKind("metals_custodian")||(CONFIG.metalsCustodians||[]).length)?[HELD_CUST]:[]);
+html += `<div class="reveal cardwrap" data-revealfor="WealthSources" data-revealon="${esc(SRC_METALS)}">`+
+ sec("Precious metals", "",
+  `<div class="explain">Metals are traced the same way as bitcoin: where you bought them, how you paid, and where they are held. Approximate years are fine.</div><div class="grid">`+
+  fieldChecks("Metals_Held", "How you hold precious metals (tick all that apply)", [HELD_PHYS, HELD_CUST], {req:true, value:heldDefault})+
+  `</div>`+
+  reveal("Metals_Held", HELD_PHYS,
+    `<div class="subhead">Metal in your possession</div>
+     <div class="notfor"><strong>Please do not give an address or say exactly where the metal is kept.</strong> A general description is all that is needed.</div><div class="grid">`+
+    fieldText("Phys_Dealers", "Dealer or dealers you bought from", {req:true, half:false, placeholder:"e.g. Kitco; a coin shop in Toronto. If you don't remember, say so."})+
+    fieldText("Phys_Years", "Years you bought", {req:true, placeholder:"e.g. 2009 to 2015"})+`<div></div>`+
+    fieldChecks("Phys_Paid", "How you paid (tick all that apply)", METAL_PAID, {req:true})+
+    `</div>`+reveal("Phys_Paid","Other",`<div class="grid">`+fieldText("Phys_PaidOther","Describe the other way you paid",{req:true, half:false})+`</div>`)+
+    `<div class="grid" style="margin-top:14px">`+
+    fieldText("Phys_Storage", "General storage arrangement", {req:true, half:false, help:"For example: a home safe, a bank safe-deposit box, a private vault. No address or location details.", placeholder:"e.g. a safe-deposit box at my bank"})+
+    fieldRadio("Phys_Serials", "Are serial numbers or assay cards available?", SERIALS, {req:true, half:false})+
+    fieldRadio("Phys_Receipts", "What condition are your purchase receipts in?", RECEIPTS, {req:true, half:false, help:"Faded receipts still help. Please scan them anyway."})+
+    `</div>`)+
+  reveal("Metals_Held", HELD_CUST,
+    `<div class="subhead">Metal held with a custodian or platform</div>`+
+    slots("Cust", "Custodian or platform", i=>
+      fieldText(`Cust${i}_Name`, "Name", {req:i===1, value:(CONFIG.metalsCustodians||[])[i-1]||null, placeholder:"e.g. Monetary Metals"})+
+      fieldText(`Cust${i}_Year`, "Year the account was opened", {req:i===1, placeholder:"e.g. 2019"})+
+      fieldSelect(`Cust${i}_Funded`, "How you funded it", CUST_FUNDED, {req:i===1})+
+      fieldSelect(`Cust${i}_Statements`, "Can you download statements?", ["Yes","No","Not sure"], {req:i===1})+
+      fieldText(`Cust${i}_Details`, "Details (optional)", {half:false, placeholder:"e.g. transferred from my bank in 2019; deposited silver I already owned in 2021"}), "Add another custodian or platform")))+`</div>`;
+
+/* 5 — What is held now */
+html += sec("What you hold now", "",
+  (HOLD.length ? `<div class="explain"><p>${esc(CONFIG.holdingsContext||"When we spoke")}, you gave us rough figures for the holdings below. Your declaration needs the <strong>actual figures</strong>, so please take them from your latest statements, your wallet, or your own count of the metal, and give the date they are from.</p><p>Where no record exists, give your best estimate and say so in the note at the end of this section.</p></div>
+     ${HOLD.map(holdingFields).join("")}
+     <div class="grid" style="margin-top:14px">${fieldArea("Hold_Note","Anything to explain about these figures (optional)",{help:"For example: a balance spread over several accounts, or a figure that is an estimate because no record exists."})}</div>
+     <div class="subhead" style="margin-top:22px">Any other principal assets</div><p class="help" style="margin:-4px 0 10px">Approximate values in US dollars are fine here.</p>`
+   : `<div class="explain">List your principal assets. Approximate values in US dollars are fine.</div>`)+
+  slots("Asset", "Asset", i=>
+    fieldSelect(`Asset${i}_Type`, "Type", ASSET_TYPES, {req:!HOLD.length&&i===1})+
+    fieldText(`Asset${i}_Value`, "Approximate value (USD)", {req:!HOLD.length&&i===1})+
+    fieldText(`Asset${i}_Desc`, "Description", {half:false})+
+    fieldText(`Asset${i}_Where`, "Where held (institution or wallet type, and country)", {half:false})+
+    fieldText(`Asset${i}_How`, "How you acquired it", {half:false, placeholder:"e.g. bought from savings 2014 to 2017"}), "Add another asset"));
+
+/* 6 — The funds for the structure */
+html += sec("The funds for the structure", "",
+  `<div class="explain">This is the specific money, bitcoin or metal you intend to place into the structure, as distinct from your wealth overall.</div><div class="grid">`+
+  fieldText("Funds_Amount", "Approximate amount", {req:true, placeholder:"e.g. 5 BTC, or USD 400,000"})+
+  fieldText("Funds_Currency", "Currency, if dollars or other money", {placeholder:"e.g. USD"})+
+  fieldRadio("Funds_Form", "In what form", FUNDS_FORM, {req:true, half:false})+
+  fieldText("Funds_HeldAt", "Where it is held now", {req:true, half:false, placeholder:"e.g. hardware wallet; or account at … bank, Canada"})+
+  fieldArea("Funds_How", "How it came to be there", {req:true, help:"Link it back to your story, e.g. which stage or purchase it came from."})+
+  `</div>`);
+
+/* 7 — Records */
+html += sec("Your records", "upload through the secure folder link",
+  `<div class="explain">This form can't take files. Tick what you can provide, then upload it through the secure folder link in our email. Partial records help: one statement does more than a long story with nothing behind it. Name each file by what it is, for example <em>Dealer receipts 2009 to 2012</em>; we number them as exhibits.</div><div class="grid">`+
+  recordChecks()+
+  fieldText("Records_Other", "Anything else you can provide", {half:false})+
+  fieldArea("Records_Gaps", "Records that do not exist, and why", {help:"For example: an exchange that has shut down, purchases made in cash, or dealer receipts that have faded.",
+    placeholder:"e.g. My receipts for gold bought from … between 2009 and 2012 have faded and are only partly legible. I have scanned them anyway and asked the dealer for copies."})+
+  `</div>`);
+
+/* 8 — Statements */
+html += sec("Statements you will swear to", "",
+  `<div class="explain">Confirm each statement only if it is true. If you are unsure about any of them, choose <strong>I'd like to discuss</strong>. We will talk it through before anything is signed, and nothing you have not confirmed goes into your declaration.</div>`+
+  STATEMENTS.map(([k,t])=>`<div class="docrow">`+fieldRadio(`Stmt_${k}`, t, CONFIRM_OPTS, {req:true, half:false})+
+    (k==="tax" ? reveal(`Stmt_${k}`, "I confirm", `<div class="grid">`+fieldText("Stmt_TaxCountries", "Country or countries", {req:true, half:false, value:AR.taxCountries||null,
+      help:AR.taxCountries?"We've filled this from your file. Please correct it if it's incomplete.":null})+`</div>`) : "")+`</div>`).join("")+
+  `<div class="grid" style="margin-top:14px">`+fieldArea("Stmt_Note", "Anything you want us to know about these statements (optional)", {})+`</div>`);
+
+/* 9 — The draft declaration, live */
+html += sec("Your draft declaration", "builds as you answer",
+  `<div class="explain">This is the draft of your declaration, built from your answers above. Words in square brackets are filled in by us from our file, or are still to be answered. We will review it with you and prepare the final version for the notary. Do not sign anything yet.</div>
+   <div class="decl" id="decl-preview" tabindex="0" aria-label="Draft declaration"></div>
+   <div id="decl-flags"></div>`);
+
+/* Declaration (the form's own sign-off, as on every firm form) */
+html += `<div class="card"><div class="card-head"><span class="badge">✓</span><h2>Declaration</h2></div>
+  <p style="font-size:14px; color:#3a3a3a; margin:0 0 4px">I confirm that my answers in this form are true and complete to the best of my knowledge. I understand that Sullivan Hart will use them to prepare my sworn declaration, which I will review before signing.</p>
+  <span class="opt-pill" style="display:inline-block; margin:14px 0 4px">
+    <input type="checkbox" id="decl-agree" name="Declaration_Agreed" value="Yes" data-reqcheck="1" data-label="the declaration">
+    <label for="decl-agree">${TICK}I have read and agree to the above</label></span>
+  <div class="grid">`+fieldText("Declaration_Name", `${AR.first} — type your full name to sign`, {req:true})+`</div>
+  <p class="help" style="margin-top:8px">Date: <span id="decl-date" style="color:var(--dark); font-weight:bold"></span></p>
+  <input type="hidden" name="Declaration_Date">`;
+
+root.innerHTML = html;
+(function(){
+  const d=new Date();
+  document.getElementById("decl-date").textContent=`${d.getDate()} ${MONTHS[d.getMonth()][0]} ${d.getFullYear()}`;
+  document.querySelector('[name="Declaration_Date"]').value=ymdToday();
+})();
+
+/* ---------- reveals (radio or checkbox), slots, numbering ---------- */
+function checkedValues(name){ return [...root.querySelectorAll(`input[name="${name}"]:checked`)].map(i=>i.value); }
+function syncReveals(){
+  root.querySelectorAll("[data-revealfor]").forEach(rev=>{ const on=rev.dataset.revealon||"Yes";
+    rev.classList.toggle("on", checkedValues(rev.dataset.revealfor).includes(on)); });
+  renumber();
+}
+function renumber(){ let i=0; root.querySelectorAll(".card").forEach(c=>{ const b=c.querySelector(".badge");
+  if(!b || b.textContent==="✓" || c.closest(".reveal:not(.on)")) return; b.textContent=++i; }); }
+function syncAddButtons(){ Object.keys(SLOTS).forEach(p=>{ const btn=root.querySelector(`[data-slotadd="${p}"]`);
+  if(btn) btn.style.display = root.querySelector(`.slot[data-slot="${p}"]:not(.on)`) ? "" : "none"; }); }
+function showFilledSlots(){ root.querySelectorAll(".slot:not(.on)").forEach(s=>{
+  if([...s.querySelectorAll("input,select,textarea")].some(el=>(el.value||"").trim())) s.classList.add("on"); }); syncAddButtons(); }
+root.addEventListener("click", e=>{
+  const add=e.target.closest("[data-slotadd]"), rm=e.target.closest("[data-slotrm]");
+  if(add){ const s=root.querySelector(`.slot[data-slot="${add.dataset.slotadd}"]:not(.on)`); if(s){ s.classList.add("on"); const f=s.querySelector("input,select,textarea"); if(f) f.focus(); } syncAddButtons(); }
+  if(rm){ const s=rm.closest(".slot"); s.querySelectorAll("input,select,textarea").forEach(el=>{ el.value=""; if(typeof TOUCHED!=="undefined") TOUCHED.add(el.name); });
+    s.classList.remove("on"); syncAddButtons(); if(typeof scheduleSave==="function") scheduleSave(); refreshDecl(); }
+});
+document.addEventListener("change", e=>{ const t=e.target; if((t.type==="radio"||t.type==="checkbox") && t.name) syncReveals(); });
+
+/* =====================  THE DECLARATION  ===================== */
+function answers(){ const m={}; collect().forEach(([k,v])=>{ (m[k]=m[k]||[]).push(v); }); return m; }
+function joinAnd(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+const dot = s => String(s).trim().replace(/([^.!?])$/,"$1.");
+function buildDeclaration(m){
+  m = m || answers();
+  const g=k=>(m[k]||[]).join(", "), G=k=>m[k]||[], has=(k,v)=>G(k).includes(v), gap="[to be completed]";
+  const conf=(k,fallback)=> g(k+"_Status")==="Changed" ? (g(k)||gap) : g(k+"_Status")==="Still correct" ? fallback : gap;
+  const figure=e=>holdingText(e, g, gap);
+  const L=[];
+  L.push("DECLARATION OF SOURCE OF WEALTH AND SOURCE OF FUNDS","");
+  L.push(`I, ${AR.full}, born ${FROM_FILE}, holder of passport number ${conf(`${AR.key}_Passport`,FROM_FILE)}, residing at ${conf(`${AR.key}_Address`,FROM_FILE).replace(/\s*\n\s*/g,", ")}, swear or affirm as follows.`,"");
+  L.push("1. Purpose","",`I make this declaration in support of the due diligence of the registered agent of ${CONFIG.entityName}, a Multiform Trust Foundation ${CONFIG.roleClause}, and of any related entity or account application. I understand that the registered agent will rely on this declaration.`,"");
+  L.push("2. Source of wealth","");
+  const src=G("WealthSources").map(s=>s===SRC_DIGITAL?"digital assets (including bitcoin)":s.toLowerCase());
+  if(src.length) L.push(`My wealth comes from ${joinAnd(src)}${g("Countries_of_Wealth")?", built in "+g("Countries_of_Wealth"):""}.`,"");
+  for(let i=1;i<=SLOTS.Stage;i++){ const w=g(`Stage${i}_What`); if(!w) continue; const y=g(`Stage${i}_Years`), c=g(`Stage${i}_Country`), a=g(`Stage${i}_Amount`);
+    L.push(`${y?y+": ":""}${dot(w+(c?" ("+c+")":""))}${a?" "+dot(a):""}`); }
+  if(g("Wealth_Summary")) L.push("",g("Wealth_Summary"));
+  if(has("WealthSources",SRC_DIGITAL)){
+    L.push("","Digital assets","");
+    const acq=G("BTC_Acq").filter(a=>a!=="Other").map(a=>a.toLowerCase()); if(has("BTC_Acq","Other")) acq.push(g("BTC_AcqOther")||gap);
+    let p=`I first acquired bitcoin in ${g("BTC_FirstYear")||gap}. I acquired it as follows: ${acq.length?joinAnd(acq):gap}. Source of the money I used to buy it: ${g("BTC_FiatSource")?dot(g("BTC_FiatSource")):gap+"."}`;
+    const ex=[]; for(let i=1;i<=SLOTS.Exch;i++){ const nm=g(`Exch${i}_Name`); if(!nm) continue; const bits=[g(`Exch${i}_Years`), g(`Exch${i}_Status`).toLowerCase()].filter(Boolean); ex.push(nm+(bits.length?" ("+bits.join(", ")+")":"")); }
+    if(ex.length) p+=` I have used the following exchanges or platforms: ${ex.join("; ")}.`;
+    const held = holdKind("btc") ? figure(holdKind("btc")) : `approximately ${g("BTC_Holding")||gap} BTC${g("BTC_HoldingUSD")?", with an approximate value of USD "+g("BTC_HoldingUSD"):""}`;
+    const where = {"On an exchange":"on an exchange","Hardware wallet":"in a hardware wallet","Software wallet":"in a software wallet","A mix of these":"across exchanges and wallets"}[g("BTC_Custody")]||gap;
+    p+=` My bitcoin holding is ${held}, held ${where}.`;
+    if(g("BTC_Sold")==="Yes") p+=` I have sold or exchanged bitcoin as follows: ${dot(g("BTC_SoldDetail")||gap)}`;
+    if(g("BTC_Sold")==="No") p+=" I have not sold or exchanged any bitcoin.";
+    L.push(p);
+  }
+  if(has("WealthSources",SRC_METALS)){
+    L.push("","Precious metals",""); const P=[];
+    if(has("Metals_Held",HELD_PHYS)){ const fig=figure(holdKind("metals_physical"));
+      const paid=G("Phys_Paid").filter(a=>a!=="Other").map(a=>a==="Crypto"?"cryptocurrency":a.toLowerCase()); if(has("Phys_Paid","Other")) paid.push(g("Phys_PaidOther")||gap);
+      let p=`I hold physical precious metals in my possession${fig?`: ${fig}`:""}. I bought them from ${g("Phys_Dealers")||gap} in the years ${g("Phys_Years")||gap}, and paid by ${paid.length?joinAnd(paid):gap}. They are stored as follows: ${dot(g("Phys_Storage")||gap)}`;
+      p+={"Yes":" Serial numbers or assay cards are available for the bars and coins.","For some of them":" Serial numbers or assay cards are available for some of the bars and coins.","No":" Serial numbers or assay cards are not available."}[g("Phys_Serials")]||"";
+      p+={"Clear and legible":" I hold the original dealer receipts.","Faded or partly legible":" My original dealer receipts have faded and are only partly legible.",
+          "Some clear, some faded or missing":" Some of my original dealer receipts are legible; others have faded or are missing.","Lost or missing":" My original dealer receipts are no longer available."}[g("Phys_Receipts")]||"";
+      P.push(p); }
+    if(has("Metals_Held",HELD_CUST)){ const known=CONFIG.metalsCustodians||[], ce=holdKind("metals_custodian");
+      for(let i=1;i<=SLOTS.Cust;i++){ const nm=g(`Cust${i}_Name`); if(!nm) continue;
+        const how={"Bank transfer":"by bank transfer","Deposited metal I already owned":"by depositing metal I already owned","Both":"by bank transfer and by depositing metal I already owned","Other":"in another way"}[g(`Cust${i}_Funded`)]||gap;
+        const fig = ce && (known.includes(nm) || (!known.length && i===1)) ? figure(ce) : null;
+        P.push(`I hold precious metals with ${nm}. I opened the account in ${g(`Cust${i}_Year`)||gap} and funded it ${how}${g(`Cust${i}_Details`)?" ("+g(`Cust${i}_Details`).replace(/\.$/,"")+")":""}.${fig?` The holding is ${fig}.`:""}`); } }
+    if(P.length) P.forEach((p,i)=>{ if(i) L.push(""); L.push(p); }); else L.push(gap);
+  }
+  L.push("","3. Current assets","","My principal assets at the date of this declaration are:","");
+  HOLD.forEach(e=>L.push(`- ${e.label.replace(/\byour\b/i,"my")}: ${figure(e)}.`));
+  for(let i=1;i<=SLOTS.Asset;i++){ const t=g(`Asset${i}_Type`), d=g(`Asset${i}_Desc`); if(!t&&!d) continue;
+    L.push(`- ${t||"Asset"}${d?": "+d:""}. ${g(`Asset${i}_Where`)?"Held at "+g(`Asset${i}_Where`)+". ":""}Approximate value USD ${g(`Asset${i}_Value`)||gap}.${g(`Asset${i}_How`)?" Acquired: "+dot(g(`Asset${i}_How`)):""}`); }
+  const form={"As bitcoin":", to be contributed in bitcoin","Converted to dollars first":", to be contributed in dollars, converted before contribution","Some of each":", to be contributed partly in bitcoin and partly in dollars"}[g("Funds_Form")]||"";
+  L.push("","4. Source of funds","",dot(`The funds I intend to place into the structure are approximately ${g("Funds_Amount")||gap}${g("Funds_Currency")?" ("+g("Funds_Currency")+")":""}${form}. Where they are held now: ${g("Funds_HeldAt")||gap}. They came to be there as follows: ${g("Funds_How")||gap}`));
+  L.push("","5. Records not available","",g("Records_Gaps")||"[None stated]");
+  const exs=exhibits(m); L.push("","6. Supporting documents","",exs.length?"Attached and initialled by me:":"[None listed]"); exs.forEach(e=>L.push("- "+e));
+  L.push("","7. Further statements","","I confirm that, to the best of my knowledge and belief:","");
+  let k=1; STATEMENTS.forEach(([key,t])=>{ if(g(`Stmt_${key}`)==="I confirm") L.push(`(${k++}) ${key==="tax"?t.replace("in the countries named below",`in ${g("Stmt_TaxCountries")||gap}`):t}`); });
+  L.push(`(${k}) The contents of this declaration are true and complete.`);
+  L.push("","Signed: ______________________","",`Name: ${AR.full}`,"Date: ____________   Place: ____________","","[Jurat to be completed by the notary]");
+  return L.join("\n"); }
+function exhibits(m){ m=m||answers(); const items=(m.Records||[]).map(l=>{ const r=RECORDS.find(x=>x[0]===l); return (r&&r[2])||l; });
+  if((m.Records_Other||[]).join("")) items.push(m.Records_Other.join(", ")); return items.map((t,i)=>`Exhibit ${CONFIG.exhibitPrefix}-${i+1}: ${t}`); }
+function flags(m){ m=m||answers(); const g=k=>(m[k]||[]).join(", "), f=[];
+  STATEMENTS.forEach(([k,t,short])=>{ const v=g(`Stmt_${k}`); if(v==="I'd like to discuss") f.push("Statement: "+short); else if(!v) f.push("Statement not yet answered: "+short); });
+  if(g("BTC_Addresses")==="I'd like to discuss this first") f.push("Sharing public wallet addresses");
+  const ph=holdKind("metals_physical"); if(ph && g(`Hold_${ph.key}_Basis`)==="An estimate") f.push("The figures for the metal in your possession are an estimate");
+  if(/Faded|faded|Lost/.test(g("Phys_Receipts"))) f.push("Dealer receipts that are faded or missing: whether to ask the dealer for reissued invoices");
+  return f; }
+let declTimer=null;
+function refreshDecl(){ clearTimeout(declTimer); declTimer=setTimeout(()=>{ const m=answers();
+  document.getElementById("decl-preview").textContent=buildDeclaration(m);
+  const fl=flags(m); document.getElementById("decl-flags").innerHTML = fl.length?`<div class="subhead">We will talk these through with you</div><ul class="flags">${fl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""; },150); }
+document.addEventListener("input", refreshDecl); document.addEventListener("change", refreshDecl);
+
+/* Fill guide: what the firm needs to prepare the signing version */
+function buildMapping(pairs){
+  const m={}; pairs.forEach(([k,v])=>{ (m[k]=m[k]||[]).push(v); });
+  const g=k=>m[k]?m[k].join(", "):"";
+  const conf=k=> g(k+"_Status")==="Changed" ? `CHANGED -> ${g(k)}` : (g(k+"_Status") ? "on file (confirmed)" : (g(k)||"(blank)"));
+  const L=[];
+  L.push(`# ${CONFIG.clientId} — fill guide for the signing version of the SoW/SoF declaration (${FORM_VERSION}).`);
+  L.push(`# "on file (confirmed)" = take the value from the ClientProfile. Holdings are the client's actual figures: update the ClientProfile first, then the declaration.`);
+  L.push(`# Para 1: insert the registered agent's full name from the ClientProfile in place of "the registered agent". DOB and passport number from the ClientProfile.`,"");
+  L.push(`DECLARANT: ${AR.full}`,`  Citizenship: ${conf(AR.key+"_Citizenship")}`,`  Passport: ${conf(AR.key+"_Passport")}`,`  Residential address: ${conf(AR.key+"_Address")}`,
+    `  Mobile: ${conf(AR.key+"_Mobile")} · Email: ${conf(AR.key+"_Email")}`,"");
+  if(HOLD.length){ L.push(`HOLDINGS — actual figures. Compare with what the client reported (${CONFIG.holdingsContext||"earlier"}) in the ClientProfile, client.wealth.primary_non_real_estate_assets, and update it.`);
+    HOLD.forEach(e=>L.push(`  ${e.label}: ${holdingText(e,g,"(blank)")}`)); if(g("Hold_Note")) L.push(`  Client note: ${g("Hold_Note")}`); L.push(""); }
+  L.push(`SOURCES OF WEALTH: ${g("WealthSources")} · built in ${g("Countries_of_Wealth")}`);
+  for(let i=1;i<=SLOTS.Stage;i++) if(g(`Stage${i}_What`)) L.push(`  ${g(`Stage${i}_Years`)||"?"} (${g(`Stage${i}_Country`)||"?"}): ${g(`Stage${i}_What`)}${g(`Stage${i}_Amount`)?" — "+g(`Stage${i}_Amount`):""}`);
+  if(g("Wealth_Summary")) L.push(`  Summary: ${g("Wealth_Summary")}`); L.push("");
+  if(g("BTC_FirstYear")||g("BTC_Acq")){ L.push("BITCOIN",`  First acquired ${g("BTC_FirstYear")} · ${g("BTC_Acq")}${g("BTC_AcqOther")?" ("+g("BTC_AcqOther")+")":""}`,`  Fiat source: ${g("BTC_FiatSource")}`);
+    const ex=[]; for(let i=1;i<=SLOTS.Exch;i++) if(g(`Exch${i}_Name`)) ex.push(`${g(`Exch${i}_Name`)} (${g(`Exch${i}_Years`)||"?"}, ${g(`Exch${i}_Status`)||"?"}, history: ${g(`Exch${i}_History`)||"?"})`);
+    L.push(`  Exchanges: ${ex.join("; ")||"(none)"}`,`  Custody: ${g("BTC_Custody")} · holding: ${holdKind("btc")?holdingText(holdKind("btc"),g,"(blank)"):g("BTC_Holding")+" BTC / USD "+g("BTC_HoldingUSD")}`,
+      `  Sold: ${g("BTC_Sold")}${g("BTC_SoldDetail")?" — "+g("BTC_SoldDetail"):""} · wallet addresses: ${g("BTC_Addresses")}`,""); }
+  if(g("Metals_Held")){ L.push("PRECIOUS METALS",`  Held: ${g("Metals_Held")}`);
+    if(g("Phys_Dealers")||g("Phys_Paid")) L.push(`  Physical: ${holdKind("metals_physical")?holdingText(holdKind("metals_physical"),g,"(blank)"):"(see other assets)"}`,
+      `    Dealers: ${g("Phys_Dealers")} · years: ${g("Phys_Years")}`,`    Paid by: ${g("Phys_Paid")}${g("Phys_PaidOther")?" ("+g("Phys_PaidOther")+")":""}`,
+      `    Storage (general): ${g("Phys_Storage")}`,`    Serials / assay cards: ${g("Phys_Serials")} · receipts: ${g("Phys_Receipts")}`);
+    for(let i=1;i<=SLOTS.Cust;i++) if(g(`Cust${i}_Name`)) L.push(`  Custodian: ${g(`Cust${i}_Name`)} · opened ${g(`Cust${i}_Year`)||"?"} · funded: ${g(`Cust${i}_Funded`)||"?"}${g(`Cust${i}_Details`)?" ("+g(`Cust${i}_Details`)+")":""} · statements downloadable: ${g(`Cust${i}_Statements`)||"?"}`);
+    L.push(""); }
+  L.push("OTHER ASSETS"); let any=false;
+  for(let i=1;i<=SLOTS.Asset;i++) if(g(`Asset${i}_Type`)||g(`Asset${i}_Desc`)){ any=true; L.push(`  ${g(`Asset${i}_Type`)||"Asset"}: ${g(`Asset${i}_Desc`)} · ${g(`Asset${i}_Where`)} · USD ${g(`Asset${i}_Value`)} · ${g(`Asset${i}_How`)}`); }
+  if(!any) L.push("  (none)"); L.push("");
+  L.push("SOURCE OF FUNDS",`  ${g("Funds_Amount")} ${g("Funds_Currency")} · ${g("Funds_Form")} · held: ${g("Funds_HeldAt")}`,`  How: ${g("Funds_How")}`,"");
+  L.push("RECORDS -> EXHIBITS"); const ex=exhibits(m); L.push(...(ex.length?ex.map(e=>"  "+e):["  (none listed)"]),`  Gaps: ${g("Records_Gaps")||"(none stated)"}`,"");
+  L.push("STATEMENTS"); STATEMENTS.forEach(([k,,short])=>L.push(`  ${short}: ${g("Stmt_"+k)||"(not answered)"}`));
+  if(g("Stmt_TaxCountries")) L.push(`  Tax countries: ${g("Stmt_TaxCountries")}`); if(g("Stmt_Note")) L.push(`  Client note: ${g("Stmt_Note")}`);
+  const fl=flags(m); L.push("","FOR DISCUSSION BEFORE SIGNING", ...(fl.length?fl.map(f=>"  - "+f):["  - None"]));
+  L.push("",`Signed: ${g("Declaration_Name")} on ${g("Declaration_Date")}`);
+  return L.join("\n");
+}
+
+/* =====================  COLLECT + VALIDATE  ===================== */
+const hidden = el => !!el.closest(".reveal:not(.on)");
+function collect(){
+  const out=[];
+  root.querySelectorAll("input[name], select[name], textarea[name]").forEach(el=>{
+    if (el.disabled || hidden(el)) return;
+    if (el.type==="radio"){ if(el.checked) out.push([el.name, el.value]); return; }
+    if (el.type==="checkbox"){ if(el.checked) out.push([el.name, el.value]); return; }
+    const v=(el.value||"").trim(); if(v!=="") out.push([el.name, v]);
+  });
+  return out;
+}
+function validate(){
+  const errs=[]; clearInvalid();
+  root.querySelectorAll('[data-req="1"]').forEach(el=>{
+    if (hidden(el)) return;
+    if (el.matches("[data-radio]")){
+      if (!root.querySelector(`input[name="${el.dataset.radio}"]:checked`)){ el.classList.add("fs-bad"); errs.push(el.dataset.label); }
+      return;
+    }
+    if (el.matches("[data-checks]")){
+      if (!root.querySelector(`input[name="${el.dataset.checks}"]:checked`)){ el.classList.add("fs-bad"); errs.push(el.dataset.label); }
+      return;
+    }
+    if (el.disabled) return;
+    const v=(el.value||"").trim();
+    if (v===""){ el.classList.add("invalid"); errs.push(el.dataset.label||el.name); }
+  });
+  root.querySelectorAll('[data-reqcheck="1"]').forEach(cb=>{
+    if (!cb.checked){ const pill=cb.closest(".opt-pill"); if(pill) pill.classList.add("pill-bad"); errs.push("Please confirm "+(cb.dataset.label||"the declaration")); }
+  });
+  return errs;
+}
+function clearInvalid(){
+  root.querySelectorAll(".invalid").forEach(e=>e.classList.remove("invalid"));
+  root.querySelectorAll(".pill-bad").forEach(e=>e.classList.remove("pill-bad"));
+  root.querySelectorAll(".fs-bad").forEach(e=>e.classList.remove("fs-bad"));
+}
+
+/* =====================  EXPORTS  ===================== */
+function toTSV(pairs){ return pairs.map(([k,v])=>`${k}\t${String(v).replace(/\t/g," ").replace(/\r?\n/g," ")}`).join("\n"); }
+function fileStamp(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function ymdToday(){ const d=new Date(); return `${d.getFullYear()}${MONTHS[d.getMonth()][1]}${String(d.getDate()).padStart(2,"0")}`; }
+function readableLabel(name){
+  const el=root.querySelector(`[name="${name}"]`);
+  if(el&&el.dataset&&el.dataset.label) return el.dataset.label;
+  const fs=root.querySelector(`[data-radio="${name}"]`)||root.querySelector(`[data-checks="${name}"]`);
+  if(fs&&fs.dataset&&fs.dataset.label) return fs.dataset.label;
+  return name.replace(/_/g," ");
+}
+function sectionTitleFor(name){
+  const el=root.querySelector(`[name="${name}"]`)||root.querySelector(`[data-radio="${name}"]`);
+  if(!el) return "Other";
+  const card=el.closest(".card"); let t="Other";
+  if(card){ const h=card.querySelector(".card-head h2"); if(h){ const c=h.cloneNode(true); const o=c.querySelector(".opt"); if(o)o.remove(); t=c.textContent.trim(); } }
+  return t;
+}
+function headline(){ return `SULLIVAN HART — SOURCE OF WEALTH AND FUNDS (${CONFIG.clientId}) · ${FORM_VERSION}`; }
+function buildReadable(pairs){
+  const order=[], vals={};
+  pairs.forEach(([k,v])=>{ if(!(k in vals)){vals[k]=[];order.push(k);} vals[k].push(v); });
+  const groups=[], gidx={};
+  order.forEach(name=>{
+    const title=sectionTitleFor(name);
+    if(!gidx[title]){ gidx[title]={title,lines:[]}; groups.push(gidx[title]); }
+    gidx[title].lines.push(`${readableLabel(name)}: ${vals[name].join(", ")}`);
+  });
+  const out=[headline(),""];
+  groups.forEach(g=>{ out.push(`== ${g.title.toUpperCase()} ==`); g.lines.forEach(l=>out.push(l)); out.push(""); });
+  return out.join("\n").trim();
+}
+/* ---------- download / copy ---------- */
+function downloadText(text, filename){
+  try{
+    const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 1500);
+    return true;
+  }catch(err){ return false; }
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(()=>true).catch(()=>false);
+  }
+  return Promise.resolve(false);
+}
+function show(id){ document.getElementById(id).classList.add("on"); }
+function finishUI(){ document.getElementById("submitbar").style.display="none";
+  document.getElementById("intro").style.display="none"; root.style.display="none";
+  const sv=document.getElementById("saver"); if(sv) sv.style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"}); }
+function doneOnline(){ clearSaved(); finishUI(); show("panel-success"); }
+function doneFallback(tsv){
+  tsv = `${buildReadable(collect())}\n\n==== DRAFT DECLARATION ====\n\n${buildDeclaration()}\n\n==== FILL GUIDE ====\n${buildMapping(collect())}\n\n==== FIELD EXPORT ====\n${tsv}`;
+  clearSaved(); finishUI();
+  downloadText(tsv, `SH_SoW_${CONFIG.clientId}_${fileStamp()}.txt`);
+  document.getElementById("fallback-text").value=tsv;
+  show("panel-fallback");
+}
+document.getElementById("btn-download").addEventListener("click", ()=>{
+  const p=collect(); downloadText(`${buildReadable(p)}\n\n==== DRAFT DECLARATION ====\n\n${buildDeclaration()}\n\n==== FILL GUIDE ====\n${buildMapping(p)}\n\n==== FIELD EXPORT ====\n${toTSV(p)}`, `SH_SoW_${CONFIG.clientId}_${fileStamp()}.txt`);
+});
+document.getElementById("btn-txt").addEventListener("click", async ()=>{
+  const t=toTSV(collect()); const ok=await copyText(t);
+  flash(document.getElementById("btn-txt"), ok?"TSV copied":"copy failed — see console"); if(!ok) console.log(t);
+});
+document.getElementById("btn-map").addEventListener("click", async ()=>{
+  const t=buildMapping(collect()); const ok=await copyText(t);
+  flash(document.getElementById("btn-map"), ok?"fill guide copied":"copy failed — see console"); if(!ok) console.log(t);
+});
+function flash(btn,msg){ const o=btn.textContent; btn.textContent=msg; setTimeout(()=>btn.textContent=o,1600); }
+
+/* ---------- submit ---------- */
+document.getElementById("btn-submit").addEventListener("click", ()=>{
+  const errs=validate();
+  const box=document.getElementById("errsum"), list=document.getElementById("errlist");
+  if (errs.length){
+    list.innerHTML=errs.slice(0,12).map(e=>`<li>${esc(e)}</li>`).join("")
+      +(errs.length>12?`<li>…and ${errs.length-12} more</li>`:"");
+    box.classList.add("on");
+    const firstBad=root.querySelector(".invalid, .fs-bad"); if(firstBad) firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  box.classList.remove("on");
+  const pairs=collect(), tsv=toTSV(pairs);
+  const ep=(CONFIG.formEndpoint||"").trim();
+  if (/^https?:\/\//.test(ep)){
+    const fd=new FormData();
+    fd.append("Readable_Summary", buildReadable(pairs));
+    fd.append("Fill_Guide_Mapping", buildMapping(pairs));
+    fd.append("Draft_Declaration", buildDeclaration());
+    fd.append("Field_Export_TSV", tsv);
+    fd.append("_client_id", CONFIG.clientId);
+    fd.append("_form_version", FORM_VERSION);
+    fd.append("_subject", `Source of wealth declaration — ${CONFIG.clientId}`);
+    // On any non-OK or network failure go straight to the offline copy/download panel,
+    // never a full-page redirect that would lose the client's answers.
+    fetch(ep,{method:"POST",body:fd,headers:{"Accept":"application/json"}})
+      .then(r=>{ if(r.ok){ doneOnline(); } else { doneFallback(tsv); } })
+      .catch(()=> { doneFallback(tsv); });
+  } else { doneFallback(tsv); }
+});
+
+/* ---------- save / restore (localStorage) ---------- */
+/* Saves only what the client has actually touched (2026Oct23), so drafts we pre-fill from the file
+   always show our latest wording and are never overwritten by an older copy saved in the browser. */
+const STORE_KEY="sh_sow_v1_"+CONFIG.clientId;
+let saveTimer=null, RESTORING=true;
+const TOUCHED=new Set();
+function storeAvailable(){ try{ const k="__sh_t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return true; }catch(e){ return false; } }
+const CAN_SAVE=storeAvailable();
+function snapshot(){
+  const d={v:1, ts:Date.now(), fields:{}, multi:{}};
+  root.querySelectorAll("input[name], select[name], textarea[name]").forEach(el=>{
+    const nm=el.name;
+    if(!TOUCHED.has(nm)) return;
+    if(el.type==="radio"){ if(el.checked) d.fields[nm]=el.value; return; }
+    if(el.type==="checkbox"){ (d.multi[nm]=d.multi[nm]||[]); if(el.checked) d.multi[nm].push(el.value); return; }
+    d.fields[nm]=el.value;
+  });
+  d.touched=[...TOUCHED];
+  return d;
+}
+function saveNow(){ if(!CAN_SAVE||RESTORING) return; try{ localStorage.setItem(STORE_KEY, JSON.stringify(snapshot())); }catch(e){} }
+function scheduleSave(){ if(!CAN_SAVE||RESTORING) return; clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,500); }
+function clearSaved(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+function restore(d){
+  if(!d||!d.fields) return false; d.multi=d.multi||{};
+  (d.touched||[]).forEach(n=>TOUCHED.add(n));
+  Object.keys(d.fields).forEach(nm=>{
+    const els=root.querySelectorAll(`[name="${nm}"]`); if(!els.length) return;
+    if(els[0].type==="radio"){ els.forEach(r=> r.checked=(r.value===d.fields[nm])); return; }
+    els[0].value=d.fields[nm];
+  });
+  Object.keys(d.multi).forEach(nm=>{ const vals=d.multi[nm]||[];
+    root.querySelectorAll(`input[type=checkbox][name="${nm}"]`).forEach(cb=>{ cb.checked=vals.includes(cb.value); }); });
+  return true;
+}
+(function initSaveRestore(){
+  let resumed=false;
+  if(CAN_SAVE){
+    let saved=null;
+    try{ const raw=localStorage.getItem(STORE_KEY); if(raw) saved=JSON.parse(raw); }catch(e){}
+    if(saved && saved.touched && saved.touched.length){ try{ restore(saved); resumed=true; }catch(e){ console.warn("restore failed", e); } }
+  }
+  syncReveals(); showFilledSlots(); refreshDecl();
+  RESTORING=false;
+  if(CAN_SAVE){
+    const sv=document.getElementById("saver"); if(sv) sv.style.display="";
+    if(resumed){ const t=document.getElementById("saver-text"); if(t) t.textContent="We've brought back the answers you started earlier — pick up where you left off. (Saved on this device.)"; }
+    const mark=e=>{ if(e.target&&e.target.name){ TOUCHED.add(e.target.name); scheduleSave(); } };
+    document.addEventListener("input", mark, true);
+    document.addEventListener("change", mark, true);
+  }
+})();
+const _startover=document.getElementById("btn-startover");
+if(_startover) _startover.addEventListener("click", ()=>{ if(confirm("Clear everything and start over? This cannot be undone.")){ clearSaved(); location.reload(); } });
+</script>
+</body>
+</html>

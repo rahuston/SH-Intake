@@ -211,10 +211,10 @@
   <div id="form-root"></div>
   <div class="errsum" id="errsum"><strong>A few items still need attention.</strong> Please check the boxes highlighted below:<ul id="errlist"></ul></div>
   <div class="submitbar" id="submitbar">
-    <p class="ready">When everything is filled in, press Submit. If you'd rather not submit online, you can download your answers and email them to us instead.</p>
+    <p class="ready">When everything is filled in, press Submit. If you'd rather not submit online, you can download your answers and upload them to your secure folder instead.</p>
     <div class="actions">
       <button type="button" class="btn-primary" id="btn-submit">Submit my answers &nbsp;→</button>
-      <button type="button" class="btn-secondary" id="btn-download">or download my answers to email</button>
+      <button type="button" class="btn-secondary" id="btn-download">or download my answers to upload</button>
     </div>
     <div class="staff"><span>Staff use:</span>
       <button type="button" id="btn-txt">copy field export (TSV)</button> &nbsp;·&nbsp;
@@ -228,7 +228,7 @@
   <div class="panel fallback" id="panel-fallback">
     <h2>Almost done — one small step</h2>
     <p class="big">Your answers have been saved to a file on your device (look in your <strong>Downloads</strong> folder for a file beginning <strong>SH_SoW</strong>).</p>
-    <p><strong>Please reply to our email and attach that file.</strong></p>
+    <p><strong>Please upload that file to your secure folder (the link is in our email), or reply to our email and attach it.</strong></p>
     <p style="font-size:13px; color:#888">If the download did not start, copy the text below and paste it into your reply instead:</p>
     <textarea id="fallback-text" readonly onclick="this.select()"></textarea>
   </div>
@@ -340,7 +340,8 @@ function holdingText(e, g, gap){ if(!e) return null; const v=f=>g(`Hold_${e.key}
   if(e.kind==="cash") return `${v("Currency")?v("Currency")+" ":""}${v("Amount")||gap}${v("Bank")?" at "+v("Bank"):""}, per the statement dated ${v("Date")||gap}`;
   if(e.kind==="metals_physical"){ const basis={"My own count":"by my own count","Dealer receipts or invoices":"as shown on my dealer receipts or invoices","An estimate":"as my best estimate"}[v("Basis")];
     return `${ozPart(v("GoldOz"),v("SilverOz"))||gap}${v("Items")?" ("+v("Items").replace(/\s*\n\s*/g,"; ").replace(/[.;]\s*$/,"")+")":""}${basis?", "+basis:""}`; }
-  if(e.kind==="btc") return `${v("Amount")||gap} BTC, as at ${v("Date")||gap}`;
+  if(e.kind==="btc"){ if(/separately/i.test(v("Amount")||"")) return "[bitcoin amount and date to be provided separately]";
+    return `${v("Amount")||gap} BTC, as at ${v("Date")||gap}`; }
   return `${v("Amount")||gap}, as at ${v("Date")||gap}`; }
 const FROM_FILE = "[from our file]";
 const MONTHS = [["January","Jan"],["February","Feb"],["March","Mar"],["April","Apr"],
@@ -365,7 +366,6 @@ const custNames = () => (CONFIG.metalsCustodians||[]).join(" or ");
 const RECORDS = [
   ["Exchange account statements or transaction history", {name:"WealthSources", value:SRC_DIGITAL}],
   ["Bank statements showing money sent to buy bitcoin", {name:"WealthSources", value:SRC_DIGITAL}],
-  ["A list of public wallet addresses", {name:"WealthSources", value:SRC_DIGITAL}],
   ["Mining records (pool payouts, equipment purchases)", {name:"BTC_Acq", value:"Mined it"}],
   [`${custNames()||"Custodian or platform"} statements`, {name:"WealthSources", value:SRC_METALS}],
   ["Bank statements showing the money used to buy metals or fund a metals account", {name:"WealthSources", value:SRC_METALS}],
@@ -491,7 +491,7 @@ function holdingFields(e){ const k=`Hold_${e.key}_`, DATE="e.g. 31 October 2026"
     fieldText(k+"SilverOz","Total ounces of silver",{req:true, placeholder:"e.g. 450"})+
     fieldRadio(k+"Basis","These figures come from",["My own count","Dealer receipts or invoices","An estimate"],{req:true, half:false});
   else if(e.kind==="btc") f =
-    fieldText(k+"Amount","Amount (BTC), to the decimal",{req:true, help:"As your wallet or exchange shows it.", placeholder:"e.g. 2.04128"})+
+    fieldText(k+"Amount","Amount (BTC), to the decimal",{req:true, help:"As your wallet or exchange shows it. If you would rather give this figure to us separately, type \u201cto be provided separately\u201d here and in the date box.", placeholder:"e.g. 2.04128"})+
     fieldText(k+"Date","Date you checked it",{req:true, placeholder:"e.g. 15 November 2026"});
   else f = fieldText(k+"Amount","Amount",{req:true})+fieldText(k+"Date","As at",{req:true, placeholder:DATE});
   return `<div class="party"><div class="party-head"><span class="pt">${esc(e.label)}</span></div><div class="grid">${f}</div></div>`; }
@@ -545,7 +545,7 @@ html += sec("How you built your wealth", "",
 html += `<div class="reveal cardwrap" data-revealfor="WealthSources" data-revealon="${esc(SRC_DIGITAL)}">`+
  sec("Bitcoin and digital assets", "",
   `<div class="explain">Bitcoin is a large part of your picture, so it will need to be traced: how you acquired it, where the money to buy it came from, and where it has been held.</div>
-   <div class="notfor"><strong>Never share private keys, seed phrases or recovery words</strong> with anyone, including us. Public wallet addresses are safe to share.</div><div class="grid">`+
+   <div class="notfor"><strong>Never share private keys, seed phrases or recovery words</strong> with anyone, including us. We are not asking for wallet addresses.</div><div class="grid">`+
   fieldText("BTC_FirstYear", "Year you first acquired bitcoin", {req:true, placeholder:"e.g. 2014"})+`<div></div>`+
   fieldChecks("BTC_Acq", "How you acquired it (tick all that apply)", ACQ, {req:true})+
   `</div>`+reveal("BTC_Acq","Other",`<div class="grid">`+fieldText("BTC_AcqOther","Describe the other way",{req:true, half:false})+`</div>`)+
@@ -563,9 +563,7 @@ html += `<div class="reveal cardwrap" data-revealfor="WealthSources" data-reveal
     : fieldText("BTC_Holding", "Approximate amount (BTC)", {req:true, placeholder:"e.g. 12.5"})+fieldText("BTC_HoldingUSD", "Approximate value (USD)", {placeholder:"e.g. 1,100,000"}))+
   fieldRadio("BTC_Sold", "Have you sold or exchanged any bitcoin?", ["Yes","No"], {req:true, half:false})+
   `</div>`+reveal("BTC_Sold","Yes",`<div class="grid">`+fieldArea("BTC_SoldDetail","Roughly when, how much, and what you received",{req:true})+`</div>`)+
-  `<div class="grid" style="margin-top:14px">`+
-  fieldRadio("BTC_Addresses", "Can you share public wallet addresses so the holdings can be traced?", ["Yes","I'd like to discuss this first"], {req:true, half:false})+
-  `</div>`)+`</div>`;
+  "")+`</div>`;
 
 /* 4 — Precious metals (opens when the source is ticked) */
 const heldDefault = [].concat(holdKind("metals_physical")?[HELD_PHYS]:[], (holdKind("metals_custodian")||(CONFIG.metalsCustodians||[]).length)?[HELD_CUST]:[]);
@@ -745,7 +743,6 @@ function exhibits(m){ m=m||answers(); const items=(m.Records||[]).map(l=>{ const
   if((m.Records_Other||[]).join("")) items.push(m.Records_Other.join(", ")); return items.map((t,i)=>`Exhibit ${CONFIG.exhibitPrefix}-${i+1}: ${t}`); }
 function flags(m){ m=m||answers(); const g=k=>(m[k]||[]).join(", "), f=[];
   STATEMENTS.forEach(([k,t,short])=>{ const v=g(`Stmt_${k}`); if(v==="I'd like to discuss") f.push("Statement: "+short); else if(!v) f.push("Statement not yet answered: "+short); });
-  if(g("BTC_Addresses")==="I'd like to discuss this first") f.push("Sharing public wallet addresses");
   const ph=holdKind("metals_physical"); if(ph && g(`Hold_${ph.key}_Basis`)==="An estimate") f.push("The figures for the metal in your possession are an estimate");
   if(/Faded|faded|Lost/.test(g("Phys_Receipts"))) f.push("Dealer receipts that are faded or missing: whether to ask the dealer for reissued invoices");
   return f; }
@@ -774,7 +771,7 @@ function buildMapping(pairs){
   if(g("BTC_FirstYear")||g("BTC_Acq")){ L.push("BITCOIN",`  First acquired ${g("BTC_FirstYear")} · ${g("BTC_Acq")}${g("BTC_AcqOther")?" ("+g("BTC_AcqOther")+")":""}`,`  Fiat source: ${g("BTC_FiatSource")}`);
     const ex=[]; for(let i=1;i<=SLOTS.Exch;i++) if(g(`Exch${i}_Name`)) ex.push(`${g(`Exch${i}_Name`)} (${g(`Exch${i}_Years`)||"?"}, ${g(`Exch${i}_Status`)||"?"}, history: ${g(`Exch${i}_History`)||"?"})`);
     L.push(`  Exchanges: ${ex.join("; ")||"(none)"}`,`  Custody: ${g("BTC_Custody")} · holding: ${holdKind("btc")?holdingText(holdKind("btc"),g,"(blank)"):g("BTC_Holding")+" BTC / USD "+g("BTC_HoldingUSD")}`,
-      `  Sold: ${g("BTC_Sold")}${g("BTC_SoldDetail")?" — "+g("BTC_SoldDetail"):""} · wallet addresses: ${g("BTC_Addresses")}`,""); }
+      `  Sold: ${g("BTC_Sold")}${g("BTC_SoldDetail")?" — "+g("BTC_SoldDetail"):""}`,""); }
   if(g("Metals_Held")){ L.push("PRECIOUS METALS",`  Held: ${g("Metals_Held")}`);
     if(g("Phys_Dealers")||g("Phys_Paid")) L.push(`  Physical: ${holdKind("metals_physical")?holdingText(holdKind("metals_physical"),g,"(blank)"):"(see other assets)"}`,
       `    Dealers: ${g("Phys_Dealers")} · years: ${g("Phys_Years")}`,`    Paid by: ${g("Phys_Paid")}${g("Phys_PaidOther")?" ("+g("Phys_PaidOther")+")":""}`,

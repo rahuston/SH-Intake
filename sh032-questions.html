@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sullivan Hart — Questions and Documents</title>
+<style>
+  :root{
+    --gold:#B8962E; --gold-soft:#D8C27E; --dark:#1A1A2E; --dark-2:#2A2A45;
+    --body:#2C2C2C; --sub:#888888; --lblbg:#F9F4E8; --roweven:#F5F5F5;
+    --border:#CCCCCC; --border-soft:#E4E4E4; --page:#FBFAF6; --card:#FFFFFF;
+    --ok:#2E7D4F; --err:#B23A3A; --err-bg:#FBEDED;
+    --font:Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --shadow:0 1px 2px rgba(26,26,46,.06), 0 8px 24px rgba(26,26,46,.06);
+    --shadow-sm:0 1px 2px rgba(26,26,46,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:var(--font); color:var(--body); background:var(--page);
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px 80px;}
+
+  .masthead{background:var(--dark); border-bottom:3px solid var(--gold); color:#fff; padding:30px 0 26px;}
+  .masthead .inner{max-width:920px; margin:0 auto; padding:0 20px;}
+  .firm{font-size:20px; font-weight:bold; letter-spacing:.16em;}
+  .firm .amp{color:var(--gold-soft); font-weight:bold;}
+  .masthead .rule{height:2px; width:54px; background:var(--gold); margin:12px 0 14px; border-radius:2px;}
+  .masthead h1{font-size:23px; margin:0; font-weight:bold; letter-spacing:.01em;}
+  .masthead .sub{color:#B9B9C8; font-size:12px; letter-spacing:.18em; margin-top:8px; text-transform:uppercase;}
+
+  .intro{background:var(--lblbg); border:1px solid #ECE0C2; border-left:4px solid var(--gold);
+    border-radius:6px; padding:20px 22px; margin:26px 0 8px; box-shadow:var(--shadow-sm);}
+  .intro h2{margin:0 0 6px; font-size:16px; color:var(--dark); letter-spacing:.01em;}
+  .intro p{margin:6px 0; font-size:14px; color:#5b5645;}
+  .intro .acct{margin:12px 0 2px; padding:10px 14px; background:#fff; border:1px solid #ECE0C2; border-radius:6px;
+    font-size:13.5px; color:var(--dark);}
+  .intro .acct strong{color:var(--dark);}
+  .steps{margin:14px 0 4px; padding:0; list-style:none; counter-reset:s;}
+  .steps li{position:relative; padding:6px 0 6px 38px; font-size:14px; color:#4a4636; counter-increment:s;}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:5px;
+    width:24px; height:24px; border-radius:50%; background:var(--dark); color:#fff;
+    font-size:12px; font-weight:bold; display:flex; align-items:center; justify-content:center;}
+  .intro .note{font-size:12.5px; color:var(--sub); margin-top:12px; font-style:italic;}
+  .saver{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:#F4F6F3; border:1px solid #DCE5DC; border-left:4px solid var(--ok); border-radius:6px;
+    padding:11px 16px; margin:18px 0 0; font-size:13px; color:#4a5a4a;}
+  .saver-btn{background:none; border:1px solid var(--border); border-radius:5px; color:#6b6b6b;
+    font-size:12.5px; padding:6px 12px; cursor:pointer; font-family:var(--font); white-space:nowrap;}
+  .saver-btn:hover{border-color:var(--err); color:var(--err);}
+
+  .card{background:var(--card); border:1px solid var(--border-soft); border-radius:8px;
+    padding:24px 26px 26px; margin:22px 0; box-shadow:var(--shadow);
+    opacity:0; transform:translateY(8px); animation:rise .5s ease forwards;}
+  @keyframes rise{to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none; opacity:1; transform:none}}
+  .card-head{display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--gold);
+    padding-bottom:10px; margin-bottom:18px;}
+  .badge{flex:0 0 auto; min-width:26px; height:26px; padding:0 6px; border-radius:5px;
+    background:var(--dark); color:#fff; font-size:13px; font-weight:bold;
+    display:flex; align-items:center; justify-content:center;}
+  .card-head h2{margin:0; font-size:18px; color:var(--dark); font-weight:bold; letter-spacing:.01em;}
+  .card-head .opt{color:var(--sub); font-size:12px; font-weight:normal; letter-spacing:.04em;}
+  .card > .lede{color:#5d5d5d; font-size:13.5px; margin:-4px 0 18px;}
+  .explain{background:#FBF8F0; border:1px solid #EFE6CE; border-radius:6px; padding:14px 16px; margin:0 0 16px;
+    font-size:13px; color:#5b5645;}
+  .explain strong{color:var(--dark);}
+  .explain p{margin:6px 0;}
+  .explain .eg{display:block; margin-top:8px; padding-top:8px; border-top:1px dashed #E4D8B4; color:#6b6656; font-style:italic;}
+  .notfor{background:#FBF3EF; border:1px solid #EAD8CF; border-left:4px solid #C08457; border-radius:6px;
+    padding:12px 15px; margin:0 0 16px; font-size:13px; color:#6a4b3a;}
+  .notfor strong{color:#5a3d2e;}
+
+  .subhead{font-size:13px; font-weight:bold; color:var(--dark); letter-spacing:.06em;
+    text-transform:uppercase; margin:22px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border-soft);}
+  .subhead:first-child{margin-top:0;}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 18px;}
+  .grid .full{grid-column:1 / -1;}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  .field{display:flex; flex-direction:column; gap:5px;}
+  .field.full{grid-column:1 / -1;}
+  label.lbl{font-size:13px; font-weight:bold; color:var(--dark);}
+  .req{color:var(--gold); margin-left:2px;}
+  .help{font-size:12px; color:var(--sub); margin-top:-1px;}
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea{
+    font-family:var(--font); font-size:14px; color:var(--body); background:#fff;
+    border:1px solid var(--border); border-radius:5px; padding:9px 11px; width:100%;
+    transition:border-color .15s, box-shadow .15s;}
+  textarea{resize:vertical; min-height:74px; line-height:1.45;}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,150,46,.16);}
+  input.invalid, select.invalid, textarea.invalid{border-color:var(--err); background:var(--err-bg);}
+  fieldset.fs-bad .opts{outline:2px solid var(--err); outline-offset:6px; border-radius:6px;}
+  .opt-pill.pill-bad label{border-color:var(--err); background:var(--err-bg);}
+  select{appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat; background-position:right 11px center; padding-right:30px; cursor:pointer;}
+
+  .opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .opt-pill{position:relative;}
+  .opt-pill input{position:absolute; opacity:0; width:0; height:0;}
+  .opt-pill label{display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none;
+    border:1px solid var(--border); border-radius:6px; padding:8px 13px; font-size:13.5px;
+    color:var(--body); background:#fff; transition:.15s;}
+  .opt-pill input:focus-visible + label{box-shadow:0 0 0 3px rgba(184,150,46,.18);}
+  .opt-pill input:checked + label{border-color:var(--dark); background:var(--dark); color:#fff; font-weight:bold;}
+  .opt-pill input:checked + label .tick{opacity:1;}
+  .opt-pill .tick{width:14px; height:14px; opacity:.25;}
+  fieldset{border:none; margin:0; padding:0; min-width:0;}
+
+  .reveal{display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);}
+  .reveal.on{display:block;}
+  .talknote{background:#FBF3EF; border:1px solid #EAD8CF; border-radius:6px; padding:11px 14px; margin:0 0 10px;
+    font-size:12.5px; color:#6a4b3a;}
+
+  /* standard transaction profile (read-only) */
+  .txnwrap{overflow-x:auto; margin-top:4px; border:1px solid var(--border-soft); border-radius:8px;}
+  table.txn{border-collapse:collapse; width:100%; min-width:600px; font-size:13px;}
+  table.txn th, table.txn td{border:1px solid var(--border); padding:8px 10px; text-align:center; vertical-align:middle;}
+  table.txn thead th{background:var(--dark); color:#fff; font-weight:bold; font-size:11.5px; letter-spacing:.02em;}
+  table.txn thead th.grp{background:var(--dark-2);}
+  table.txn tbody th{background:var(--lblbg); color:var(--dark); text-align:left; font-weight:bold; white-space:nowrap;}
+  table.txn tbody td{color:var(--dark); font-weight:600;}
+  table.txn tbody tr:nth-child(even) td{background:#FBFAF6;}
+
+  .party{border:1px solid var(--border-soft); border-radius:8px; padding:18px 20px; margin:14px 0;
+    background:#FCFCFB; position:relative;}
+  .party-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .party-head .pt{font-size:13px; font-weight:bold; color:var(--dark); letter-spacing:.05em; text-transform:uppercase;}
+  .btn-add{display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--dark);
+    border:1.5px solid var(--dark); border-radius:6px; padding:9px 16px; font-size:13.5px;
+    font-weight:bold; cursor:pointer; font-family:var(--font); transition:.15s; margin-top:6px;}
+  .btn-add:hover{background:var(--dark); color:#fff;}
+  .btn-rm{background:none; border:none; color:var(--sub); font-size:12.5px; cursor:pointer;
+    font-family:var(--font); text-decoration:underline; padding:4px;}
+  .btn-rm:hover{color:var(--err);}
+
+  .submitbar{margin-top:30px; padding-top:24px; border-top:2px solid var(--gold);}
+  .submitbar .ready{font-size:14px; color:#5d5d5d; margin:0 0 16px;}
+  .btn-primary{display:inline-flex; align-items:center; gap:10px; background:var(--dark); color:#fff;
+    border:2px solid var(--dark); border-radius:7px; padding:14px 30px; font-size:15px;
+    font-weight:bold; letter-spacing:.03em; cursor:pointer; font-family:var(--font); transition:.18s;}
+  .btn-primary:hover{background:#fff; color:var(--dark); border-color:var(--gold);}
+  .btn-secondary{display:inline-flex; align-items:center; gap:8px; background:none; color:var(--dark);
+    border:none; padding:14px 6px; font-size:13.5px; cursor:pointer; font-family:var(--font);
+    text-decoration:underline; margin-left:10px;}
+  .btn-secondary:hover{color:var(--gold);}
+  .actions{display:flex; align-items:center; flex-wrap:wrap; gap:6px;}
+
+  .errsum{display:none; background:var(--err-bg); border:1px solid #E7C3C3; border-left:4px solid var(--err);
+    border-radius:6px; padding:14px 18px; margin:20px 0; color:#7a2727; font-size:13.5px;}
+  .errsum.on{display:block;}
+  .errsum strong{color:var(--err);}
+  .errsum ul{margin:8px 0 0; padding-left:20px;}
+
+  .panel{display:none; border-radius:8px; padding:26px 28px; margin:24px 0; box-shadow:var(--shadow);}
+  .panel.on{display:block;}
+  .panel.success{background:#F1F8F3; border:1px solid #CBE5D3; border-left:4px solid var(--ok);}
+  .panel.success h2{color:var(--ok); margin:0 0 8px; font-size:19px;}
+  .panel.fallback{background:#fff; border:1px solid var(--border-soft); border-left:4px solid var(--gold);}
+  .panel.fallback h2{color:var(--dark); margin:0 0 8px; font-size:18px;}
+  .panel p{font-size:14px; color:#4a4a4a; margin:8px 0;}
+  .panel .big{font-size:15px; color:var(--dark);}
+  .panel textarea{margin-top:12px; min-height:150px; font-size:12px; font-family:ui-monospace,Menlo,Consolas,monospace; background:#FCFBF8;}
+
+  .foot{margin-top:46px; padding-top:18px; border-top:1px solid var(--border-soft);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    color:var(--sub); font-size:11.5px; letter-spacing:.03em;}
+  .conf{font-style:italic;}
+  .staff{margin-top:18px; font-size:11.5px; color:#b3b3b3;}
+  .staff button{background:none; border:none; color:#b3b3b3; text-decoration:underline;
+    font-size:11.5px; cursor:pointer; font-family:var(--font);}
+  .staff button:hover{color:var(--sub);}
+
+  @media print{
+    body{background:#fff} .intro,.btn-add,.btn-rm,.submitbar,.staff,.errsum{display:none!important}
+    .card{box-shadow:none; border:1px solid #ccc; break-inside:avoid;}
+  }
+
+  .docrow{border-bottom:1px dashed var(--border-soft); padding:10px 0;}
+  .docrow:last-of-type{border-bottom:none;}
+  .subq{margin:18px 0 0; padding-top:16px; border-top:1px dashed var(--border);}
+  .persontitle{font-size:14px; font-weight:bold; color:var(--dark); margin:16px 0 10px;}
+
+
+.card-head h2{margin:0;font-size:17px;color:var(--dark)}
+.fq{margin:0 0 18px}
+.fq label{display:block;font-weight:bold;color:var(--dark);font-size:14px;margin-bottom:6px}
+.fq textarea,.fq input[type=text]{width:100%;border:1px solid var(--border);border-radius:6px;padding:10px 12px;font:inherit;font-size:14px;background:#fff}
+.fq textarea:focus,.fq input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,46,.15)}
+.doc{padding:14px 0;border-top:1px solid var(--border-soft);margin:0}
+.doc:first-of-type{border-top:none;padding-top:0}
+.dtext{font-size:14px;color:var(--dark);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
+.opt{font-size:13.5px;color:#444;cursor:pointer}
+.part{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:bold;margin:34px 0 0}
+.lead{font-size:14px;color:#555;margin:6px 0 0}
+.actions{margin:28px 0;text-align:center}
+.btn{background:var(--dark);color:#fff;border:none;border-radius:6px;padding:13px 30px;font-size:15px;font-weight:bold;cursor:pointer;font-family:var(--font)}
+.btn:hover{background:var(--dark-2)}
+.panel{display:none;background:#fff;border:1px solid var(--border-soft);border-left:4px solid var(--ok);border-radius:8px;padding:22px 24px;margin:24px 0;box-shadow:var(--shadow)}
+.panel.on{display:block}
+.panel textarea{width:100%;height:220px;font-family:monospace;font-size:12px}
+
+</style></head><body>
+<div class="masthead"><div class="inner">
+  <div class="firm">SULLIVAN&nbsp;<span class="amp">HART</span></div>
+  <div class="rule"></div>
+  <h1>Questions and Documents</h1>
+  <div class="sub">Harrison Family Office &nbsp;•&nbsp; Private &amp; Confidential</div>
+</div></div>
+<div class="wrap">
+  <div class="intro"><h2>Dear Ted,</h2>
+  <p>These are the questions and documents from Peter's letter of December 11, 2026. A few facts decide how several of our findings come out, particularly on how the Canada Revenue Agency is likely to view the structure, so we would rather have your answers before we finalize the report.</p>
+  <p>Answer as fully as you can; a short answer is fine where that is all there is. For each document, tell us whether you'll send it, whether it doesn't exist, or whether you need to check. Where something does not exist, saying so is enough. Please send the documents themselves to us separately, as you have been.</p>
+  <p class="note">Your answers save automatically on this device, so you can close this window and come back to finish later. If it is easier to go through the questions together, tick the box at the end and we'll set up a call with you and Louise.</p></div>
+  <div id="saver" class="saver" style="display:none"><span id="saver-text">Your answers save automatically on this device.</span><button type="button" id="btn-startover" class="saver-btn">Start over</button></div>
+  <div id="form-root">
+  <div class="part">1 &nbsp; Our questions</div>
+  <section class="card"><div class="card-head"><span class="badge">1.1</span><h2>Residence and citizenship</h2></div><div class="fq"><label for="Q1a">When did you and Louise each become resident in Canada?</label><textarea id="Q1a" name="Q1a" rows="3" data-label="When did you and Louise each become resident in Canada?"></textarea></div><div class="fq"><label for="Q1b">When did each of you give up United States citizenship?</label><textarea id="Q1b" name="Q1b" rows="3" data-label="When did each of you give up United States citizenship?"></textarea></div><div class="fq"><label for="Q1c">Did either of you file Form 8854 at the time?</label><textarea id="Q1c" name="Q1c" rows="3" data-label="Did either of you file Form 8854 at the time?"></textarea></div><div class="fq"><label for="Q1d">Do you intend to remain resident in Canada?</label><textarea id="Q1d" name="Q1d" rows="3" data-label="Do you intend to remain resident in Canada?"></textarea></div></section><section class="card"><div class="card-head"><span class="badge">1.2</span><h2>Where the assets came from</h2></div><div class="fq"><label for="Q2a">Who funded STBS Consultants Limited from 1995 on: you alone, Louise, your parents or others?</label><textarea id="Q2a" name="Q2a" rows="3" data-label="Who funded STBS Consultants Limited from 1995 on: you alone, Louise, your parents or others?"></textarea></div><div class="fq"><label for="Q2b">Has Louise ever transferred anything to STBS Consultants Limited, either foundation, Opportunity Limited or Lark Services, S.A.?</label><textarea id="Q2b" name="Q2b" rows="3" data-label="Has Louise ever transferred anything to STBS Consultants Limited, either foundation, Opportunity Limited or Lark Services, S.A.?"></textarea></div></section><section class="card"><div class="card-head"><span class="badge">1.3</span><h2>The two foundations</h2></div><div class="fq"><label for="Q3a">Does the Panama foundation still exist?</label><textarea id="Q3a" name="Q3a" rows="3" data-label="Does the Panama foundation still exist?"></textarea></div><div class="fq"><label for="Q3b">Who sits on its council, who are its beneficiaries, and has it ever paid anything to anyone?</label><textarea id="Q3b" name="Q3b" rows="3" data-label="Who sits on its council, who are its beneficiaries, and has it ever paid anything to anyone?"></textarea></div><div class="fq"><label for="Q3c">Has anything been transferred to the Cayman foundation company, and what has been signed so far for the move?</label><textarea id="Q3c" name="Q3c" rows="3" data-label="Has anything been transferred to the Cayman foundation company, and what has been signed so far for the move?"></textarea></div></section><section class="card"><div class="card-head"><span class="badge">1.4</span><h2>Who makes the decisions</h2></div><div class="fq"><label for="Q4a">Who are the other officers of the family office, and where do they live?</label><textarea id="Q4a" name="Q4a" rows="3" data-label="Who are the other officers of the family office, and where do they live?"></textarea></div><div class="fq"><label for="Q4b">Who gives instructions to the bank and to Interactive Brokers, and from where?</label><textarea id="Q4b" name="Q4b" rows="3" data-label="Who gives instructions to the bank and to Interactive Brokers, and from where?"></textarea></div></section><section class="card"><div class="card-head"><span class="badge">1.5</span><h2>Payments to family</h2></div><div class="fq"><label for="Q5a">What has been paid or lent to any family member, by which company, when and to whom?</label><textarea id="Q5a" name="Q5a" rows="3" data-label="What has been paid or lent to any family member, by which company, when and to whom?"></textarea></div><div class="fq"><label for="Q5b">Which family members are United States citizens or residents?</label><textarea id="Q5b" name="Q5b" rows="3" data-label="Which family members are United States citizens or residents?"></textarea></div></section><section class="card"><div class="card-head"><span class="badge">1.6</span><h2>Property</h2></div><div class="fq"><label for="Q6a">Where is each property, and in whose name is it titled?</label><textarea id="Q6a" name="Q6a" rows="3" data-label="Where is each property, and in whose name is it titled?"></textarea></div><div class="fq"><label for="Q6b">Who holds the shares of Lark Services, S.A.?</label><textarea id="Q6b" name="Q6b" rows="3" data-label="Who holds the shares of Lark Services, S.A.?"></textarea></div></section><section class="card"><div class="card-head"><span class="badge">1.7</span><h2>Contact from tax authorities</h2></div><div class="fq"><label for="Q7">Has the Canada Revenue Agency or the Internal Revenue Service contacted you, Louise or any of the companies about the structure, its accounts or its income?</label><textarea id="Q7" name="Q7" rows="3" data-label="Has the Canada Revenue Agency or the Internal Revenue Service contacted you, Louise or any of the companies about the structure, its accounts or its income?"></textarea></div></section>
+  <div class="part">2 &nbsp; Documents</div>
+  <p class="lead">Please send whatever you have of the following.</p>
+  <section class="card"><div class="card-head"><span class="badge">2.1</span><h2>For you and Louise</h2></div><div class="fq doc"><div class="dtext">Canadian income tax returns and notices of assessment for the last ten years, with any T1135, T1134, T1141 or T1142 filed.</div><div class="opts" data-label="Canadian income tax returns and notices of assessment for the last ten years, with any T1135, T1134, T1141 or T1142 filed."><label class="opt"><input type="radio" name="D1" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D1" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D1" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D1_note" placeholder="Anything to add (optional)" data-label="Canadian income tax returns and notices of assessment for the last ten years, with any T1135, T1134, T1141 or T1142 filed. — note"></div><div class="fq doc"><div class="dtext">Any United States documents on giving up citizenship, including Form 8854 and the Certificate of Loss of Nationality.</div><div class="opts" data-label="Any United States documents on giving up citizenship, including Form 8854 and the Certificate of Loss of Nationality."><label class="opt"><input type="radio" name="D2" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D2" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D2" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D2_note" placeholder="Anything to add (optional)" data-label="Any United States documents on giving up citizenship, including Form 8854 and the Certificate of Loss of Nationality. — note"></div></section><section class="card"><div class="card-head"><span class="badge">2.2</span><h2>For the bank and the broker</h2></div><div class="fq doc"><div class="dtext">The bank&#x27;s requirement in writing, from the bank itself, and the documents BFI attached to its email: the change of domicile document, the signatory list, the tax self-certification and the W-8BEN-E.</div><div class="opts" data-label="The bank&#x27;s requirement in writing, from the bank itself, and the documents BFI attached to its email: the change of domicile document, the signatory list, the tax self-certification and the W-8BEN-E."><label class="opt"><input type="radio" name="D3" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D3" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D3" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D3_note" placeholder="Anything to add (optional)" data-label="The bank&#x27;s requirement in writing, from the bank itself, and the documents BFI attached to its email: the change of domicile document, the signatory list, the tax self-certification and the W-8BEN-E. — note"></div><div class="fq doc"><div class="dtext">The tax self-certifications and W-8BEN-E forms now on file for each company at the bank and at Interactive Brokers.</div><div class="opts" data-label="The tax self-certifications and W-8BEN-E forms now on file for each company at the bank and at Interactive Brokers."><label class="opt"><input type="radio" name="D4" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D4" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D4" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D4_note" placeholder="Anything to add (optional)" data-label="The tax self-certifications and W-8BEN-E forms now on file for each company at the bank and at Interactive Brokers. — note"></div><div class="fq doc"><div class="dtext">Statements for each account at October 1, 2011, where the account existed then, and at December 31, 2025.</div><div class="opts" data-label="Statements for each account at October 1, 2011, where the account existed then, and at December 31, 2025."><label class="opt"><input type="radio" name="D5" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D5" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D5" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D5_note" placeholder="Anything to add (optional)" data-label="Statements for each account at October 1, 2011, where the account existed then, and at December 31, 2025. — note"></div></section><section class="card"><div class="card-head"><span class="badge">2.3</span><h2>For STBS Consultants Limited</h2></div><div class="fq doc"><div class="dtext">Minutes and resolutions since 2011, if any, including any appointing officers or approving share transfers.</div><div class="opts" data-label="Minutes and resolutions since 2011, if any, including any appointing officers or approving share transfers."><label class="opt"><input type="radio" name="D6" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D6" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D6" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D6_note" placeholder="Anything to add (optional)" data-label="Minutes and resolutions since 2011, if any, including any appointing officers or approving share transfers. — note"></div><div class="fq doc"><div class="dtext">The bank mandate and the list of authorized signatories.</div><div class="opts" data-label="The bank mandate and the list of authorized signatories."><label class="opt"><input type="radio" name="D7" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D7" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D7" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D7_note" placeholder="Anything to add (optional)" data-label="The bank mandate and the list of authorized signatories. — note"></div><div class="fq doc"><div class="dtext">Its annual filings in the Bahamas since 2018, including any economic substance filings, and any financial statements.</div><div class="opts" data-label="Its annual filings in the Bahamas since 2018, including any economic substance filings, and any financial statements."><label class="opt"><input type="radio" name="D8" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D8" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D8" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D8_note" placeholder="Anything to add (optional)" data-label="Its annual filings in the Bahamas since 2018, including any economic substance filings, and any financial statements. — note"></div></section><section class="card"><div class="card-head"><span class="badge">2.4</span><h2>For the two foundations</h2></div><div class="fq doc"><div class="dtext">Panama: the foundation charter, its regulations, any letter of wishes, a current certificate from the Public Registry, and the document that transferred the shares of STBS Consultants Limited in 2011.</div><div class="opts" data-label="Panama: the foundation charter, its regulations, any letter of wishes, a current certificate from the Public Registry, and the document that transferred the shares of STBS Consultants Limited in 2011."><label class="opt"><input type="radio" name="D9" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D9" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D9" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D9_note" placeholder="Anything to add (optional)" data-label="Panama: the foundation charter, its regulations, any letter of wishes, a current certificate from the Public Registry, and the document that transferred the shares of STBS Consultants Limited in 2011. — note"></div><div class="fq doc"><div class="dtext">Cayman: the register of members, any founder&#x27;s notices, and anything prepared or signed for the move, including drafts.</div><div class="opts" data-label="Cayman: the register of members, any founder&#x27;s notices, and anything prepared or signed for the move, including drafts."><label class="opt"><input type="radio" name="D10" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D10" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D10" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D10_note" placeholder="Anything to add (optional)" data-label="Cayman: the register of members, any founder&#x27;s notices, and anything prepared or signed for the move, including drafts. — note"></div></section><section class="card"><div class="card-head"><span class="badge">2.5</span><h2>For Opportunity Limited, Lark Services, S.A. and the properties</h2></div><div class="fq doc"><div class="dtext">Opportunity Limited: its share register, financial statements, New Zealand tax returns and correspondence with Inland Revenue, and the papers for its restorations to the register in 2018 and 2026.</div><div class="opts" data-label="Opportunity Limited: its share register, financial statements, New Zealand tax returns and correspondence with Inland Revenue, and the papers for its restorations to the register in 2018 and 2026."><label class="opt"><input type="radio" name="D11" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D11" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D11" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D11_note" placeholder="Anything to add (optional)" data-label="Opportunity Limited: its share register, financial statements, New Zealand tax returns and correspondence with Inland Revenue, and the papers for its restorations to the register in 2018 and 2026. — note"></div><div class="fq doc"><div class="dtext">Lark Services, S.A.: its articles of incorporation, its share register or share certificates, and the names of its directors.</div><div class="opts" data-label="Lark Services, S.A.: its articles of incorporation, its share register or share certificates, and the names of its directors."><label class="opt"><input type="radio" name="D12" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D12" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D12" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D12_note" placeholder="Anything to add (optional)" data-label="Lark Services, S.A.: its articles of incorporation, its share register or share certificates, and the names of its directors. — note"></div><div class="fq doc"><div class="dtext">The properties: title documents for each property.</div><div class="opts" data-label="The properties: title documents for each property."><label class="opt"><input type="radio" name="D13" value="I&#x27;ll send it"> I&#x27;ll send it</label><label class="opt"><input type="radio" name="D13" value="It doesn&#x27;t exist"> It doesn&#x27;t exist</label><label class="opt"><input type="radio" name="D13" value="I&#x27;m not sure / need to check"> I&#x27;m not sure / need to check</label></div><input type="text" name="D13_note" placeholder="Anything to add (optional)" data-label="The properties: title documents for each property. — note"></div></section>
+  <section class="card"><div class="card-head"><span class="badge">3</span><h2>Anything else</h2></div>
+   <div class="fq"><label for="X1">Anything else you'd like us to know</label><textarea id="X1" name="X1" rows="3" data-label="Anything else"></textarea></div>
+   <div class="fq"><label class="opt"><input type="checkbox" name="X2" value="Yes"> We'd like to go through the questions on a call with you and Louise</label></div>
+   <div class="fq"><label for="X3">Completed by</label><input type="text" id="X3" name="X3" data-label="Completed by"></div>
+  </section>
+  </div>
+  <div class="actions" id="actions"><button type="button" class="btn" id="btn-submit">Send to Sullivan Hart</button></div>
+  <div class="panel" id="panel-success"><h2>Thank you</h2><p>Your answers have reached us. We'll be in touch once we've been through them.</p></div>
+  <div class="panel" id="panel-fallback"><h2>Almost done</h2><p>We couldn't send your answers automatically. A copy has been downloaded to your device; please email it to Rebecca, or copy the text below into an email.</p><textarea id="fallback-text" readonly></textarea></div>
+</div>
+<script>
+const CONFIG={clientId:"SH032",formEndpoint:"https://formspree.io/f/mkgvyyop"};
+const FORM_VERSION="sh032-questions 2026-12-11";
+const QMAP={"Q1a": "When did you and Louise each become resident in Canada?", "Q1b": "When did each of you give up United States citizenship?", "Q1c": "Did either of you file Form 8854 at the time?", "Q1d": "Do you intend to remain resident in Canada?", "Q2a": "Who funded STBS Consultants Limited from 1995 on: you alone, Louise, your parents or others?", "Q2b": "Has Louise ever transferred anything to STBS Consultants Limited, either foundation, Opportunity Limited or Lark Services, S.A.?", "Q3a": "Does the Panama foundation still exist?", "Q3b": "Who sits on its council, who are its beneficiaries, and has it ever paid anything to anyone?", "Q3c": "Has anything been transferred to the Cayman foundation company, and what has been signed so far for the move?", "Q4a": "Who are the other officers of the family office, and where do they live?", "Q4b": "Who gives instructions to the bank and to Interactive Brokers, and from where?", "Q5a": "What has been paid or lent to any family member, by which company, when and to whom?", "Q5b": "Which family members are United States citizens or residents?", "Q6a": "Where is each property, and in whose name is it titled?", "Q6b": "Who holds the shares of Lark Services, S.A.?", "Q7": "Has the Canada Revenue Agency or the Internal Revenue Service contacted you, Louise or any of the companies about the structure, its accounts or its income?"}, DMAP={"D1": "Canadian income tax returns and notices of assessment for the last ten years, with any T1135, T1134, T1141 or T1142 filed.", "D2": "Any United States documents on giving up citizenship, including Form 8854 and the Certificate of Loss of Nationality.", "D3": "The bank's requirement in writing, from the bank itself, and the documents BFI attached to its email: the change of domicile document, the signatory list, the tax self-certification and the W-8BEN-E.", "D4": "The tax self-certifications and W-8BEN-E forms now on file for each company at the bank and at Interactive Brokers.", "D5": "Statements for each account at October 1, 2011, where the account existed then, and at December 31, 2025.", "D6": "Minutes and resolutions since 2011, if any, including any appointing officers or approving share transfers.", "D7": "The bank mandate and the list of authorized signatories.", "D8": "Its annual filings in the Bahamas since 2018, including any economic substance filings, and any financial statements.", "D9": "Panama: the foundation charter, its regulations, any letter of wishes, a current certificate from the Public Registry, and the document that transferred the shares of STBS Consultants Limited in 2011.", "D10": "Cayman: the register of members, any founder's notices, and anything prepared or signed for the move, including drafts.", "D11": "Opportunity Limited: its share register, financial statements, New Zealand tax returns and correspondence with Inland Revenue, and the papers for its restorations to the register in 2018 and 2026.", "D12": "Lark Services, S.A.: its articles of incorporation, its share register or share certificates, and the names of its directors.", "D13": "The properties: title documents for each property."};
+const root=document.getElementById("form-root");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function val(n){const els=root.querySelectorAll(`[name="${n}"]`); if(!els.length) return ""; if(els[0].type==="radio"){const c=[...els].find(x=>x.checked); return c?c.value:"";} if(els[0].type==="checkbox") return els[0].checked?"Yes":""; return els[0].value.trim();}
+function readable(){
+  let t="QUESTIONS AND DOCUMENTS — Harrison Family Office (SH032)\nForm: "+FORM_VERSION+"\nSubmitted: "+new Date().toString()+"\n\n1. OUR QUESTIONS\n";
+  for(const k in QMAP){ t+="\n"+QMAP[k]+"\n  "+(val(k)||"(no answer)")+"\n"; }
+  t+="\n2. DOCUMENTS\n";
+  for(const k in DMAP){ t+="\n"+DMAP[k]+"\n  "+(val(k)||"(no answer)")+(val(k+"_note")?" — "+val(k+"_note"):"")+"\n"; }
+  t+="\n3. ANYTHING ELSE\n"+(val("X1")||"(none)")+"\nWould like a call: "+(val("X2")||"No")+"\nCompleted by: "+(val("X3")||"")+"\n";
+  return t;
+}
+function stamp(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");}
+function download(text,name){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function finish(){document.getElementById("form-root").style.display="none";document.getElementById("actions").style.display="none";const s=document.getElementById("saver");if(s)s.style.display="none";window.scrollTo(0,0);}
+const KEY="sh032_questions_v1";
+function save(){try{const d={};root.querySelectorAll("[name]").forEach(el=>{if(el.type==="radio"){if(el.checked)d[el.name]=el.value;}else if(el.type==="checkbox"){d[el.name]=el.checked;}else d[el.name]=el.value;});localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+(function(){let ok=false;try{localStorage.setItem("__t","1");localStorage.removeItem("__t");ok=true;}catch(e){}
+  if(!ok) return; document.getElementById("saver").style.display="";
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d){for(const n in d){const els=root.querySelectorAll(`[name="${n}"]`); if(!els.length) continue; if(els[0].type==="radio") els.forEach(r=>r.checked=(r.value===d[n])); else if(els[0].type==="checkbox") els[0].checked=!!d[n]; else els[0].value=d[n];} document.getElementById("saver-text").textContent="We've brought back the answers you started earlier — pick up where you left off. (Saved on this device.)";}}catch(e){}
+  let t=null; const h=()=>{clearTimeout(t);t=setTimeout(save,400);}; document.addEventListener("input",h,true); document.addEventListener("change",h,true);
+  document.getElementById("btn-startover").addEventListener("click",()=>{if(confirm("Clear everything and start over? This cannot be undone.")){clearSaved();location.reload();}});
+})();
+document.getElementById("btn-submit").addEventListener("click",()=>{
+  const text=readable(); const fd=new FormData();
+  fd.append("Readable_Summary",text); fd.append("_client_id",CONFIG.clientId); fd.append("_form_version",FORM_VERSION); fd.append("_subject","Questions and documents — "+CONFIG.clientId);
+  const fall=()=>{clearSaved();finish();download(text,"SH032_Questions_and_Documents_"+stamp()+".txt");document.getElementById("fallback-text").value=text;document.getElementById("panel-fallback").classList.add("on");};
+  fetch(CONFIG.formEndpoint,{method:"POST",body:fd,headers:{"Accept":"application/json"}}).then(r=>{if(r.ok){clearSaved();finish();document.getElementById("panel-success").classList.add("on");}else fall();}).catch(fall);
+});
+</script></body></html>
